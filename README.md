@@ -1,7 +1,8 @@
 # Vinyl Cabinet
 
-A vinyl collection app with three looks. Studio opens by default with a
-sleeve gallery and light and dark modes. Classic iPod and Wood Hi-Fi are
+A vinyl collection app with six looks. Studio opens by default with a
+sleeve gallery and light and dark modes. Classic iPod, Wood Hi-Fi, Silver Receiver,
+Diner Jukebox and Liner Notes are
 available in Settings. Photograph a record cover and Claude identifies it.
 Choose a pressing from Discogs to save the tracklist and price in your crate.
 Browse the list or flip through covers, shuffle to pick something to play,
@@ -31,9 +32,9 @@ npm run dev                  # http://localhost:3000  (add ?demo for a sample cr
 |---|---|
 | `components/VinylApp.js` | the app shell: tabs, auth state, data loading (`app/app/page.js` on the website, `app/page.js` in the iOS build) |
 | `components/Landing.js`, `lib/landing.js`, `app/landing.css` | the website's home page at `/`; the app itself is `components/VinylApp.js`, at `/app` |
-| `components/` | Albums list, Now Playing, Import, Settings, nano + Cover Flow |
+| `components/` | Albums list, Now Playing, Import, Settings, Gallery, nano, turntable and jukebox |
 | `app/api/*/route.server.js` | server routes (left out of the iOS build) |
-| `lib/themes.js`, `app/themes/` | swappable looks (Studio, Classic iPod, Wood Hi-Fi); Settings → Appearance |
+| `lib/themes.js`, `app/themes/` | swappable looks (Studio, Classic iPod, Wood Hi-Fi, Silver Receiver, Diner Jukebox, Liner Notes); Settings → Appearance |
 | `docs/DESIGN.md`, `app/design/` | shared design rules, tokens, type and document styles |
 | `app/(info)/` | help and legal pages |
 | `lib/vision.js` | cover identification: cheapest model first, configurable via `VISION_MODELS` |

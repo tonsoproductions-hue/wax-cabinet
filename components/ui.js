@@ -1,25 +1,4 @@
 'use client'
-import { useSyncExternalStore } from 'react'
-
-function subscribeToClock(onChange) {
-  const timer = setInterval(onChange, 10000)
-  return () => clearInterval(timer)
-}
-const readClock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
-
-export function StatusBar() {
-  const time = useSyncExternalStore(subscribeToClock, readClock, () => '')
-  return (
-    <div className="status-bar">
-      <span className="status-carrier">
-        <span className="signal">{[3, 5, 7, 9, 10].map(h => <i key={h} style={{ height: h }} />)}</span>
-        Vinyl
-      </span>
-      <span>{time}</span>
-      <span className="status-right"><span className="battery"><i /></span></span>
-    </div>
-  )
-}
 
 export function NavBar({ title, left, right, variant }) {
   return (
@@ -56,6 +35,10 @@ const TAB_ICONS = {
   turntable: (
     <path fillRule="evenodd" d="M13 4a11 11 0 1 1 0 22a11 11 0 1 1 0-22zm0 8a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM25 3h2.4v12.2l-4.6 6.6-2-1.4L25 14.4z" />
   ),
+  // An arched jukebox with a window and two title strips.
+  jukebox: (
+    <path fillRule="evenodd" d="M5 27V13a10 10 0 0 1 20 0v14zM9 16v-3a6 6 0 0 1 12 0v3zM9 18.5h12v2.5H9zM9 22.5h12V25H9z" />
+  ),
   // A ribbon bookmark with a cut-out star.
   wishlist: (
     <path fillRule="evenodd" d="M7 3h16a1 1 0 0 1 1 1v23l-9-6-9 6V4a1 1 0 0 1 1-1zm8 4l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" />
@@ -65,7 +48,7 @@ const TAB_ICONS = {
 export function TabBar({ tabs, active, onChange }) {
   return (
     <nav className="tab-bar" aria-label="Collection">
-      <span className="vs-brand studio-only">Vinyl Cabinet</span>
+      <span className="vs-brand">Vinyl Cabinet</span>
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <defs>
           <linearGradient id="tab-on" x1="0" y1="0" x2="0" y2="1">
@@ -130,6 +113,18 @@ export function CoverArt({ album }) {
     // eslint-disable-next-line @next/next/no-img-element
     ? <img src={album.image_url} alt="" draggable={false} />
     : <div className="art-ph" />
+}
+
+// At desktop widths the full jacket sits beside the hardware controls.
+export function BrowserSleeve({ album, onSelect }) {
+  if (!album) return null
+  return (
+    <button className="browser-sleeve" onClick={() => onSelect(album)}>
+      <CoverArt album={album} />
+      <strong>{album.title || 'Untitled'}</strong>
+      <span>{[album.artist, album.year].filter(Boolean).join(' · ')}</span>
+    </button>
+  )
 }
 
 export function AlertView({ alert, onChoose }) {

@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
-import { CoverArt, ShuffleIcon } from '@/components/ui'
+import { BrowserSleeve, CoverArt, ShuffleIcon } from '@/components/ui'
 import { CoverFlow, click, useSpin } from '@/components/Nano'
 
-// The Wood Hi-Fi theme's browse screen: a walnut turntable. The record on
+// Wood Hi-Fi, Silver Receiver and Liner Notes share this deck. The record on
 // the platter wears the current album's cover as its label; flip through the
 // sleeves in the crate below it, or turn the brass knob. Takes the same props
 // as Nano (the iPod theme's browse screen) so components/VinylApp.js can swap them.
@@ -26,6 +26,7 @@ export default function Deck({ albums, index, setIndex, onSelect, onMenu, onShuf
 
   return (
     <div className="deck-stage">
+      <BrowserSleeve album={current} onSelect={onSelect} />
       <div className="deck">
         <div className="deck-top">
           <button

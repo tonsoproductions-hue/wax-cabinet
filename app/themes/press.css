@@ -1,0 +1,105 @@
+/* ── Turntable (components/Deck.js), drawn flat ──────────────── */
+
+[data-theme="press"] .deck-stage { background: var(--paper); }
+[data-theme="press"] .deck {
+  border-radius: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper-white);
+  box-shadow: 8px 8px 0 var(--spot);
+}
+[data-theme="press"] .deck-platter { background: var(--paper-dark); box-shadow: inset 0 0 0 2px var(--ink); }
+[data-theme="press"] .deck-record {
+  background: repeating-radial-gradient(circle, var(--ink) 0 5px, #2b2e33 5px 6px);
+  box-shadow: none;
+}
+[data-theme="press"] .deck-label { background: var(--spot); box-shadow: 0 0 0 3px var(--paper-white); }
+[data-theme="press"] .deck-spindle { background: var(--paper-white); box-shadow: none; }
+[data-theme="press"] .deck-arm { background: var(--spot); box-shadow: none; }
+[data-theme="press"] .deck-arm i { background: var(--ink); box-shadow: none; border-radius: 0; }
+[data-theme="press"] .deck-arm i::after { background: var(--spot); box-shadow: none; border-radius: 0; }
+[data-theme="press"] .deck-plate {
+  margin: 14px 0 12px; padding: 6px 0 0; text-align: left;
+  background: none; border: none; border-top: 3px solid var(--ink); border-radius: 0; box-shadow: none;
+  color: var(--ink);
+}
+[data-theme="press"] .deck-plate strong { font-family: var(--heading); font-size: 22px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+[data-theme="press"] .deck-plate span { color: var(--ink-soft); font-size: 13px; }
+[data-theme="press"] .deck-crate { border-radius: 0; background: var(--ink); box-shadow: none; }
+[data-theme="press"] .deck-crate .cf-item .reflection { display: none; }
+[data-theme="press"] .deck-crate .coverflow .cf-item { top: 19px; }
+[data-theme="press"] .deck-key {
+  border: 2px solid var(--ink); border-radius: 0;
+  background: var(--paper-white); color: var(--ink);
+  font-family: var(--heading); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+[data-theme="press"] .deck-key:not(:disabled):active { transform: translate(3px, 3px); box-shadow: none; }
+[data-theme="press"] .deck-knob { background: var(--paper-white); box-shadow: inset 0 0 0 2px var(--ink); padding: 9px; }
+[data-theme="press"] .deck-knob:focus-visible { box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 3px var(--spot); }
+[data-theme="press"] .deck-knob-cap { background: var(--ink); box-shadow: none; }
+[data-theme="press"] .deck-knob-cap i { background: var(--paper-white); border-radius: 0; height: 20px; }
+[data-theme="press"] .deck-hint { color: var(--ink-soft); margin-top: 20px; }
+
+/* One spot ink on uncoated paper. */
+[data-theme="press"] {
+  & .device {
+    --paper: #f2ede2;
+    --paper-white: #fbf8f1;
+    --paper-dark: #e4ddcd;
+    --ink: #16181b;
+    --ink-soft: #56544c;
+    --spot: #2346c9;
+    --heading: "Avenir Next Condensed", "Arial Narrow", var(--vs-sans);
+    --vs-ink: var(--ink);
+    --vs-secondary: var(--ink-soft);
+    --vs-link: var(--spot);
+    --vs-page: var(--paper);
+    --vs-panel: var(--paper-white);
+    --vs-line: var(--ink);
+    --vs-soft: var(--paper-dark);
+    --vs-accent: var(--spot);
+    --vs-accent-ink: white;
+    --vs-selected: #dfe5f7;
+    --vs-danger: #a32618;
+    --vs-control: 0px;
+    --vs-group: 0px;
+    --vs-cover: 0px;
+    --vs-shadow: 6px 6px var(--ink);
+    --bar: var(--paper);
+    --bar-ink: var(--ink);
+    --key: var(--paper-white);
+    --key-ink: var(--ink);
+    --rim: var(--ink);
+    --action: var(--spot);
+    --tabs: var(--ink);
+    --tab-ink: var(--paper);
+    --lit: white;
+    --socket: var(--spot);
+    --card-shadow: none;
+  }
+  & .screen .nav-bar { border-bottom: 3px solid var(--ink); box-shadow: none; }
+  & .screen .nav-bar h1, & .detail-titles strong, & .empty strong {
+    text-transform: uppercase; font-weight: 900; letter-spacing: -.05em;
+  }
+  & .screen .nav-bar h1 { font-size: 26px; }
+  & .screen .group-label, & .screen .model-picker h2, & .screen .dark-label {
+    font: bold 14px/1.4 var(--vs-mono); letter-spacing: .06em; text-transform: uppercase;
+    border-top: 3px solid; padding-top: 6px;
+  }
+  & .screen .section-header {
+    background: var(--spot); color: white; font: bold 18px var(--vs-mono);
+  }
+  & .album-row strong { font-weight: 800; letter-spacing: -.035em; }
+  & .album-row small, & .tab-item { font-family: var(--vs-mono); }
+  & .screen .tab-item.active, & .screen .scope-bar button,
+  & .screen .albums .search-field, & .screen .nav-bar .bar-btn, & .screen .alert .alert-buttons button,
+  & .screen .cell-btn, & .screen .gloss-btn, & .screen .pill-btn, & .screen .photo-icon {
+    box-shadow: none; text-shadow: none;
+  }
+  & .screen .cell.photo-cell { background: var(--vs-selected); }
+  & .screen .big-btn { box-shadow: 4px 4px var(--ink); }
+  & .screen .ios-switch-knob, & .screen .ios-switch-track { border-radius: 0; box-shadow: none; }
+  & .screen .deck-plate *, & .screen .deck-key { text-shadow: none; }
+  & .screen .deck-key { letter-spacing: .01em; }
+  & .screen .tab-item { letter-spacing: -.04em; }
+}

@@ -87,7 +87,7 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
         )}
 
         <div className="list-tools">
-          <span className="studio-only">{visible.length} {visible.length === 1 ? 'record' : 'records'}</span>
+          <span>{visible.length} {visible.length === 1 ? 'record' : 'records'}</span>
           {!wishes && visible.length > 1 && !editing && (
             <button className="shuffle-row" onClick={() => onShuffle(visible)}>
               Shuffle{scope === FAVORITES ? ' Favorites' : scope !== 'All' ? ` ${scope}` : q ? ' Results' : ''}
@@ -96,6 +96,11 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
           )}
         </div>
 
+        {showIndex && (
+          <div className="section-index" role="group" aria-label="Jump to artist">
+            {sections.map(s => <button key={s.letter} onClick={() => jumpTo(s.letter)}>{s.letter}</button>)}
+          </div>
+        )}
         {sections.map(s => (
           <section key={s.letter}>
             <div className="section-header" data-letter={s.letter}>{s.letter}</div>
@@ -111,7 +116,7 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
                     <strong>{!wishes && a.favorite && <span className="fav-star" aria-label="Favorite">★</span>}{a.title || 'Untitled'}</strong>
                     <small>{[a.artist, a.year].filter(Boolean).join(' — ')}</small>
                   </span>
-                  {!editing && <span className="studio-only album-meta">{a.genre}</span>}
+                  {!editing && <span className="album-meta">{a.genre}</span>}
                   {!editing && <Chevron />}
                 </button>
                 {editing && armed === a.id && (
@@ -130,11 +135,6 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
           {!wishes && albums.length > 1 && <small className="shake-tip">Shake your phone to shuffle</small>}
         </div>
       </div>
-      {showIndex && (
-        <div className="section-index" role="group" aria-label="Jump to artist">
-          {sections.map(s => <button key={s.letter} onClick={() => jumpTo(s.letter)}>{s.letter}</button>)}
-        </div>
-      )}
     </div>
   )
 }

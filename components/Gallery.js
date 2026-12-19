@@ -5,7 +5,7 @@ import { ShuffleIcon, Chevron } from '@/components/ui'
 // Studio reuses Cover Flow's drag, wheel, touch and keyboard interactions.
 export default function Gallery({ albums, index, setIndex, onSelect, onShuffle }) {
   const current = albums[index]
-  if (!current) return <div className="scroll empty"><strong>No Albums</strong></div>
+  if (!current) return <div className="scroll empty"><strong>No Albums</strong><small>Add a record from the Import tab to browse its sleeve.</small></div>
 
   function shuffle() {
     const pick = onShuffle()

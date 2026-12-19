@@ -21,7 +21,7 @@ export default function Accessibility() {
 
       <h2>Known limits</h2>
       <ul>
-        <li><strong>Retro looks.</strong> The Classic iPod and Wood Hi-Fi looks recreate old hardware, so some text is smaller and contrast can be lower. If they’re hard to read, switch to the default look in Settings → Appearance.</li>
+        <li><strong>Retro looks.</strong> Classic iPod, Wood Hi-Fi, Silver Receiver and Diner Jukebox recreate old hardware. Small labels and reflections on the controls can be harder to read. If they’re hard to read, switch to the default look in Settings → Appearance.</li>
         <li><strong>Cover Flow and the turntable.</strong> These browse screens are mostly visual. The Albums list shows the same records in an accessible list.</li>
         <li><strong>Shake to shuffle.</strong> It needs motion. The Shuffle button does the same thing.</li>
         <li><strong>Cover art.</strong> Covers are described by artist and title, not by what’s in the artwork.</li>

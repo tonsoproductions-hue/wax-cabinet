@@ -3,12 +3,13 @@ import { useState, useEffect, useEffectEvent, useCallback, useMemo, useRef, useS
 import { supabase, ownCoverPath, authHeaders, apiUrl } from '@/lib/supabase'
 import { rotateImage } from '@/lib/images'
 import { sortAlbums, loadDemoAlbums, loadCollection, pickRandom } from '@/lib/albums'
-import { StatusBar, NavBar, TabBar, AlertView, ShuffleIcon, GearIcon } from '@/components/ui'
+import { NavBar, TabBar, AlertView, ShuffleIcon, GearIcon } from '@/components/ui'
 import ImportScreen from '@/components/ImportScreen'
 import AlbumList from '@/components/AlbumList'
 import AlbumDetail from '@/components/AlbumDetail'
 import Nano, { NANO_COLORS } from '@/components/Nano'
 import Gallery from '@/components/Gallery'
+import Jukebox from '@/components/Jukebox'
 import Deck from '@/components/Deck'
 import SettingsScreen from '@/components/SettingsScreen'
 import { initNative } from '@/lib/native'
@@ -16,7 +17,7 @@ import { useTheme } from '@/lib/use-theme'
 
 // The third tab ('coverflow') is the theme's browse screen: its label, icon
 // and component come from the active theme (lib/themes.js).
-const BROWSERS = { nano: Nano, deck: Deck, gallery: Gallery }
+const BROWSERS = { nano: Nano, deck: Deck, gallery: Gallery, jukebox: Jukebox }
 
 const noSubscribe = () => () => {}
 
@@ -363,9 +364,7 @@ export default function VinylApp() {
 
   return (
     <div className="device">
-      <div className="device-top"><span className="speaker" /></div>
       <div className="screen">
-        <StatusBar />
         {nav}
         {settingsOpen ? (
           <SettingsScreen
@@ -429,9 +428,6 @@ export default function VinylApp() {
         {/* Shared links are browse-only: Wish List, Albums and the browse tab. */}
         <TabBar tabs={tabs} active={tab} onChange={switchTab} />
         <AlertView alert={alert} onChoose={choose} />
-      </div>
-      <div className="device-bottom">
-        <button className="home-btn" aria-label="Home" onClick={() => switchTab('albums')} />
       </div>
     </div>
   )

@@ -436,12 +436,12 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
           <div className="group-label">Discogs Pressings</div>
           <div className="group">
             {discogsResults.map(r => (
-              <button key={r.id} className="cell" onClick={() => pickDiscogs(r)}>
+              <button key={r.id} aria-pressed={selectedDiscogs === r.id} className="cell pressing" onClick={() => pickDiscogs(r)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {r.thumb ? <img src={r.thumb} className="thumb" alt="" /> : <span className="thumb art-ph" />}
                 <span className="grow">
-                  <span className="ellipsis" style={{ display: 'block', fontSize: 15 }}>{r.title}</span>
-                  <small className="ellipsis">{[r.country, r.year, r.label?.[0], `#${r.id}`].filter(Boolean).join(' · ')}</small>
+                  <span>{r.title}</span>
+                  <small>{[r.country, r.year, r.label?.[0], `#${r.id}`].filter(Boolean).join(' · ')}</small>
                 </span>
                 {selectedDiscogs === r.id && <span className="check">✓</span>}
               </button>
@@ -489,7 +489,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
             <>
               <div className="group-label">Cover Art</div>
               <div className="group">
-                <button className="cell" onClick={() => setUsePhoto(false)}>
+                <button className="cell" aria-pressed={!usePhoto} onClick={() => setUsePhoto(false)}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={discogsCover} className="thumb" alt="" />
                   <span className="grow">
@@ -498,7 +498,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
                   </span>
                   {!usePhoto && <span className="check">✓</span>}
                 </button>
-                <button className="cell" onClick={() => setUsePhoto(true)}>
+                <button className="cell" aria-pressed={usePhoto} onClick={() => setUsePhoto(true)}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={imageData} className="thumb" alt="" />
                   <span className="grow">

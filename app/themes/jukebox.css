@@ -1,0 +1,191 @@
+/* Diner selector. Five title strips and matching mechanical keys. */
+.juke-stage {
+  --j-cherry: #c8202f; --j-cherry-dark: #8f1220; --j-cherry-deep: #4a0911;
+  --j-cream: #fdf3dd; --j-ink: #3a1a14; --j-aqua: #7fdcd4; --j-amber: #ffc94d;
+  --j-chrome: linear-gradient(#ffffff 0%, #f1f3f5 48%, #d3d9de 52%, #e9edf0 100%);
+  --j-face: Futura, "Avenir Next", "Century Gothic", "Helvetica Neue", sans-serif;
+  flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 0 14px;
+  font-family: var(--j-face);
+  background:
+    repeating-conic-gradient(rgba(255,255,255,.04) 0 25%, transparent 0 50%) 0 0 / 48px 48px,
+    radial-gradient(ellipse at 50% 0, rgba(127,220,212,.3), transparent 60%),
+    linear-gradient(#134a47, #082221);
+}
+.juke-stage::-webkit-scrollbar { display: none; }
+
+/* The cabinet: sparkle-red enamel with a chrome edge and an arched top. */
+.juke {
+  width: min(330px, calc(100% - 20px));
+  flex: 0 0 auto;
+  padding: 12px 12px 16px;
+  border: 3px solid #f4f6f7;
+  border-radius: 160px 160px 22px 22px / 124px 124px 22px 22px;
+  background:
+    radial-gradient(rgba(255,255,255,.14) 1px, transparent 1.5px) 0 0 / 7px 7px,
+    linear-gradient(160deg, #e8475a, #c8202f 55%, #a81422);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    inset 0 -3px 5px rgba(0,0,0,.3),
+    0 0 0 1px #7d858d,
+    0 18px 36px rgba(0,0,0,.55);
+}
+
+/* Arched window with two neon tubes and the chosen record spinning in it. */
+.juke-arch {
+  position: relative; height: 116px; overflow: hidden;
+  border-radius: 146px 146px 8px 8px / 110px 110px 8px 8px;
+  background: radial-gradient(ellipse at 50% 100%, #6d0d18, #1d0306 75%);
+  box-shadow: 0 0 0 3px #f4f6f7, 0 0 0 4px #7d858d, inset 0 6px 16px rgba(0,0,0,.7);
+}
+.juke-arch::before, .juke-arch::after {
+  content: ''; position: absolute; border-radius: inherit; border-bottom: none !important; pointer-events: none;
+  animation: juke-glow 2.4s ease-in-out infinite alternate;
+}
+.juke-arch::before { inset: 8px 8px 0; border: 5px solid var(--j-amber); box-shadow: 0 0 12px rgba(255,201,77,.8), inset 0 0 10px rgba(255,201,77,.5); }
+.juke-arch::after { inset: 20px 20px 0; border: 4px solid var(--j-aqua); box-shadow: 0 0 12px rgba(127,220,212,.8), inset 0 0 10px rgba(127,220,212,.5); animation-delay: -1.2s; }
+@keyframes juke-glow { from { opacity: 1; } to { opacity: .55; } }
+
+.juke-disc {
+  position: absolute; left: 50%; bottom: 8px; width: 84px; height: 84px; margin-left: -42px;
+  padding: 0; border: none; border-radius: 50%; background: none; z-index: 1;
+}
+.juke-record {
+  width: 100%; height: 100%; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    conic-gradient(from 20deg, rgba(255,255,255,.16), transparent 12%, transparent 46%, rgba(255,255,255,.13) 52%, transparent 62%, transparent 96%, rgba(255,255,255,.16)),
+    repeating-radial-gradient(circle, #0c0c0c 0 1.2px, #1d1d1d 1.2px 2.4px);
+  box-shadow: 0 2px 6px rgba(0,0,0,.7);
+  animation: juke-drop .35s ease-out, juke-spin 3.2s linear .35s infinite;
+}
+/* A 45's big label, with the cover on it. */
+.juke-label { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: var(--j-aqua); box-shadow: 0 0 0 1.5px #0c0c0c; }
+.juke-label img, .juke-label .art-ph { width: 100%; height: 100%; object-fit: cover; display: block; }
+.juke-disc:active .juke-record { filter: brightness(1.2); }
+@keyframes juke-spin { to { transform: rotate(360deg); } }
+@keyframes juke-drop { from { transform: translateY(-40px) scale(.8); opacity: 0; } }
+
+/* Back-lit "now selected" sign. */
+.juke-marquee {
+  display: flex; align-items: stretch; margin-top: 10px; height: 40px; overflow: hidden;
+  border: 1px solid var(--j-cherry-deep); border-radius: 6px;
+  background: linear-gradient(#fffbe9, #ffe9a8);
+  box-shadow: 0 0 0 2px #f4f6f7, 0 0 14px rgba(255,220,130,.55);
+  color: var(--j-ink);
+}
+.juke-marquee b {
+  flex: 0 0 46px; display: flex; align-items: center; justify-content: center;
+  background: var(--j-cherry); color: var(--j-cream); font-size: 17px; letter-spacing: .04em;
+}
+.juke-marquee span { flex: 1; min-width: 0; padding: 0 9px; display: flex; flex-direction: column; justify-content: center; }
+.juke-marquee strong, .juke-marquee em { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.juke-marquee strong { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
+.juke-marquee em { font-size: 13px; font-style: normal; color: #694338; margin-top: 1px; }
+
+/* The page of title strips, under glass. */
+.juke-page {
+  margin-top: 10px; padding: 6px; border-radius: 8px;
+  display: flex; flex-direction: column; gap: 4px;
+  background: linear-gradient(#2a0509, #4a0911);
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.75), 0 0 0 2px #f4f6f7, 0 0 0 3px #7d858d;
+  transform-origin: 50% 0;
+  animation: juke-flip .28s ease-out;
+}
+@keyframes juke-flip { from { transform: perspective(500px) rotateX(-55deg); opacity: .3; } }
+.juke-strip {
+  display: flex; align-items: stretch; width: 100%; height: 46px; padding: 0; overflow: hidden;
+  border: none; border-radius: 3px; text-align: left; font-family: inherit;
+  background: var(--j-cream);
+  /* The red bands printed along the top and bottom of a title strip. */
+  box-shadow: inset 0 3px 0 var(--j-cherry), inset 0 -3px 0 var(--j-cherry), 0 1px 2px rgba(0,0,0,.5);
+  color: var(--j-ink);
+}
+.juke-strip i {
+  flex: 0 0 36px; display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 12px; font-weight: bold; color: var(--j-cherry-dark);
+  border-right: 1px dashed rgba(143,18,32,.45);
+}
+.juke-strip-art { align-self: center; margin-left: 6px; flex: 0 0 34px; }
+.juke-strip-art img, .juke-strip-art .art-ph { width: 34px; height: 34px; object-fit: cover; display: block; }
+.juke-strip span { flex: 1; min-width: 0; padding: 0 8px; display: flex; flex-direction: column; justify-content: center; }
+.juke-strip strong, .juke-strip small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.juke-strip strong { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.juke-strip small { font-size: 12px; color: #694338; }
+.juke-strip:disabled { opacity: .45; cursor: default; }
+.juke-strip:not(:disabled):active { filter: brightness(.93); }
+/* The chosen strip lights up from behind. */
+.juke-strip.on {
+  background: linear-gradient(#fffbe9, #ffe08a);
+  box-shadow: inset 0 3px 0 var(--j-cherry), inset 0 -3px 0 var(--j-cherry), 0 0 10px rgba(255,214,110,.9);
+}
+.juke-strip.on i { background: var(--j-cherry); color: var(--j-cream); border-right-color: transparent; }
+
+.juke-pager { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.juke-pager span { color: var(--j-cream); font-size: 13px; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 0 var(--j-cherry-deep); }
+.juke-pager small { font-size: 12px; font-weight: normal; opacity: 1; margin-left: 4px; }
+
+/* Everything you press sits proud of the cabinet on a dark lip, and travels
+   down onto it. */
+.juke-lever, .juke-key, .juke-paddle, .juke-play {
+  font-family: inherit; font-weight: bold;
+  transition: transform .06s ease-out, box-shadow .06s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.juke-lever, .juke-paddle {
+  border: 1px solid #6b737b; background: var(--j-chrome); color: var(--j-cherry-dark);
+  text-shadow: 0 1px 0 rgba(255,255,255,.8);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 0 #5a1017, 0 6px 6px rgba(0,0,0,.4);
+}
+.juke-lever { width: 58px; height: 30px; border-radius: 15px; font-size: 13px; }
+.juke-lever:not(:disabled):active, .juke-paddle:not(:disabled):active { transform: translateY(4px); box-shadow: inset 0 1px 0 #fff, 0 0 0 #5a1017, 0 1px 2px rgba(0,0,0,.4); }
+.juke-lever:disabled, .juke-paddle:disabled { opacity: .5; cursor: default; }
+
+/* The number keys: cream caps in a chrome key-bed. */
+.juke-keys {
+  display: flex; gap: 7px; margin-top: 12px; padding: 8px 8px 14px; border-radius: 12px;
+  background: linear-gradient(#aab1b8, #e9edf0 30%, #c9cfd4);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px #5a1017;
+}
+.juke-key {
+  flex: 1; height: 44px; padding: 0; border: 1px solid #6d5a3a; border-radius: 8px;
+  background: linear-gradient(#fffdf6 0%, #f6ead0 55%, #e2d1a8 100%);
+  color: var(--j-cherry); font-size: 21px;
+  text-shadow: 0 1px 0 #fff;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -4px 3px rgba(120,90,40,.18), 0 6px 0 #6d5a3a, 0 8px 6px rgba(0,0,0,.45);
+}
+.juke-key:not(:disabled):active { transform: translateY(5px); box-shadow: inset 0 2px 0 #fff, inset 0 -2px 2px rgba(120,90,40,.18), 0 1px 0 #6d5a3a, 0 2px 2px rgba(0,0,0,.4); }
+.juke-key:disabled { color: #cdbf9f; cursor: default; }
+/* A punched key stays down and lights. */
+.juke-key.on {
+  transform: translateY(4px);
+  background: linear-gradient(#fff6c9 0%, #ffd766 60%, #f2b93a 100%);
+  color: var(--j-cherry-dark);
+  box-shadow: inset 0 2px 0 #fffbe0, 0 2px 0 #6d5a3a, 0 0 14px rgba(255,214,110,.95);
+}
+
+.juke-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 0 2px 4px; }
+.juke-paddle {
+  width: 92px; height: 36px; border-radius: 18px; font-size: 12px; letter-spacing: .04em;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+/* The big red dome in a chrome collar. */
+.juke-play {
+  width: 66px; height: 66px; border-radius: 50%; padding: 0; flex: 0 0 auto;
+  border: 4px solid #eef1f3;
+  background: radial-gradient(circle at 38% 28%, #f36c79 0%, #bd1429 38%, #a81422 75%, #7c0f1b 100%);
+  color: var(--j-cream); font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+  text-shadow: 0 -1px 0 rgba(74,9,17,.7);
+  box-shadow: 0 0 0 1px #7d858d, inset 0 -5px 8px rgba(74,9,17,.5), 0 6px 0 #5a1017, 0 9px 10px rgba(0,0,0,.5);
+}
+.juke-play:not(:disabled):active { transform: translateY(5px); box-shadow: 0 0 0 1px #7d858d, inset 0 3px 8px rgba(74,9,17,.7), 0 1px 0 #5a1017, 0 2px 3px rgba(0,0,0,.5); }
+.juke-play:disabled { filter: grayscale(.6); cursor: default; }
+.juke-key:focus-visible, .juke-lever:focus-visible, .juke-paddle:focus-visible, .juke-play:focus-visible, .juke-strip:focus-visible, .juke-disc:focus-visible { outline: 3px solid var(--j-aqua); outline-offset: 2px; }
+
+.juke-hint { margin-top: 14px; color: #fff4de; font-size: 13px; text-align: center; padding: 0 30px; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .juke-record, .juke-page, .juke-arch::before, .juke-arch::after { animation: none; }
+  .juke-lever, .juke-key, .juke-paddle, .juke-play { transition: none; }
+}

@@ -1,0 +1,113 @@
+/* ── Turntable (components/Deck.js), as a direct-drive deck ──── */
+
+[data-theme="silver"] .deck-stage {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(255,178,36,.12), transparent 60%),
+    linear-gradient(#17191b, #060607);
+}
+[data-theme="silver"] .deck {
+  border-radius: 8px;
+  background: var(--brushed), linear-gradient(160deg, #e6e8ea, #b4b8bc 55%, #9a9fa4);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -3px 5px rgba(0,0,0,.25),
+    0 0 0 1px #2a2c2e,
+    0 18px 36px rgba(0,0,0,.75);
+}
+/* Strobe dots round the platter's rim. */
+[data-theme="silver"] .deck-platter {
+  background: repeating-conic-gradient(#d9dcde 0 1.5deg, #4b4f53 1.5deg 3deg);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.4), 0 3px 8px rgba(0,0,0,.5);
+}
+[data-theme="silver"] .deck-label { background: var(--amber); }
+[data-theme="silver"] .deck-arm {
+  background:
+    repeating-conic-gradient(rgba(0,0,0,.12) 0 4deg, transparent 4deg 10deg),
+    radial-gradient(circle at 45% 35%, #fff, #b9bdc1 55%, #6f757b);
+  box-shadow: 0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 #fff;
+}
+/* The name plate becomes the dial glass. */
+[data-theme="silver"] .deck-plate {
+  background: linear-gradient(#050505, #131516);
+  border-color: #000;
+  border-radius: 3px;
+  box-shadow: inset 0 2px 6px #000, 0 1px 0 rgba(255,255,255,.7);
+  color: var(--amber);
+}
+[data-theme="silver"] .deck-plate strong, [data-theme="silver"] .deck-plate span { text-shadow: 0 0 8px rgba(255,178,36,.55); }
+[data-theme="silver"] .deck-plate strong { font-family: var(--heading); font-size: 15px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+[data-theme="silver"] .deck-plate span { color: #c98a1a; }
+[data-theme="silver"] .deck-crate { background: linear-gradient(#050505, #131516); border-radius: 3px; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255,255,255,.7); }
+[data-theme="silver"] .deck-crate .cf-empty { color: #bfc4c8; }
+[data-theme="silver"] .deck-key {
+  border-color: #0c0d0e; border-radius: 4px;
+  background: var(--rocker);
+  color: var(--text); text-shadow: 0 -1px 0 rgba(0,0,0,.6);
+  font-family: var(--heading); letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 0 #55595d, 0 3px 5px rgba(0,0,0,.4);
+}
+[data-theme="silver"] .deck-key:not(:disabled):active { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 #55595d; }
+[data-theme="silver"] .deck-knob { background: radial-gradient(circle, #1a1c1e 0 60%, #55595d 61%); box-shadow: inset 0 2px 4px rgba(0,0,0,.7), 0 1px 0 #fff; }
+[data-theme="silver"] .deck-knob:focus-visible { box-shadow: 0 0 0 2px var(--amber); }
+[data-theme="silver"] .deck-knob-cap {
+  background:
+    repeating-conic-gradient(rgba(0,0,0,.16) 0 3deg, transparent 3deg 9deg),
+    radial-gradient(circle at 42% 32%, #fff, #b9bdc1 55%, #6f757b);
+  box-shadow: 0 3px 6px rgba(0,0,0,.6), inset 0 1px 0 #fff;
+}
+[data-theme="silver"] .deck-knob-cap i { background: var(--amber); box-shadow: 0 0 5px var(--amber); }
+[data-theme="silver"] .deck-hint { color: #cbd1d5; }
+
+/* A brushed receiver fascia above smoked glass and a lit tuning scale. */
+[data-theme="silver"] {
+  & .device {
+    color-scheme: dark;
+    --font: var(--vs-sans);
+    --heading: "Avenir Next Condensed", "Arial Narrow", var(--vs-sans);
+    --vs-page: #111315;
+    --vs-panel: #1e2124;
+    --vs-soft: #2c3034;
+    --vs-line: #45494e;
+    --vs-ink: #f7f4ec;
+    --vs-secondary: #c0c4ca;
+    --vs-link: #ffbb47;
+    --vs-selected: #40301e;
+    --vs-danger: #ff9785;
+    --vs-control: 5px;
+    --vs-group: 8px;
+    --vs-accent: #ffb224;
+    --vs-accent-ink: #211300;
+    --amber: var(--vs-accent);
+    --text: var(--vs-ink);
+    --brushed: repeating-linear-gradient(0deg,#ffffff1a 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,#0001 0 2px,transparent 2px 7px);
+    --bar: var(--brushed),linear-gradient(#e6e8ea,#bfc5ca 50%,#a4a9ae);
+    --bar-ink: #171a1c;
+    --rocker: linear-gradient(#414549,#282c30 49%,#17191b 50%,#222426);
+    --key: var(--rocker);
+    --key-ink: var(--vs-ink);
+    --action: linear-gradient(#ffd27a,#ffb224 49%,#f09c0c 50%,#f7a81a);
+    --rim: #08090a;
+    --tabs: linear-gradient(#25292c,#070809);
+    --tab-ink: #d4d7da;
+    --socket: #090a0b;
+    --lit: var(--amber);
+    --card-shadow: 0 2px 6px #0006, inset 0 1px #ffffff0d;
+  }
+  & .screen .nav-bar h1, & .group-label, & .model-picker h2, & .dark-label {
+    font-weight: 780; letter-spacing: .09em; text-transform: uppercase;
+  }
+  & .screen .nav-bar h1 { font-size: 18px; text-shadow: 0 1px #fff9; }
+  & .group-label, & .model-picker h2, & .dark-label { font-size: 15px; color: var(--amber); }
+  & .screen .section-header {
+    background: #07080a; color: var(--amber); font: 700 15px var(--vs-mono);
+    text-shadow: 0 0 8px #ffb22480; gap: 16px; border-bottom: 1px solid #ffffff24;
+  }
+  & .section-header::after { content: ''; flex: 1; height: 9px; background: repeating-linear-gradient(90deg,#ffb22499 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#ffb22466 0 1px,transparent 1px 8px) bottom / 100% 4px no-repeat; }
+  & .tab-item.active svg { filter: drop-shadow(0 0 5px #ffb22466); }
+  & .screen .search-field { background: #060708; }
+  & .screen .alert { border: 2px solid #bcc3ca; }
+  & .screen .ios-switch-knob { background: var(--bar); }
+  & .screen .ios-switch-track { background: #54585c; }
+  & .screen .ios-switch.on .ios-switch-track { background: #ac6100; }
+  & .screen .deck-key { letter-spacing: .04em; }
+}

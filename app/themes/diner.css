@@ -1,0 +1,48 @@
+/* Enamel and chrome with a turquoise formica counter. */
+[data-theme="diner"] {
+  & .device {
+    --font: "Avenir Next", var(--vs-sans);
+    --heading: Futura, "Avenir Next", var(--vs-sans);
+    --vs-page: #fff3dc;
+    --vs-panel: #fffaf0;
+    --vs-soft: #f9dec7;
+    --vs-line: #dbbea1;
+    --vs-ink: #381816;
+    --vs-secondary: #69463d;
+    --vs-accent: #7fe0d5;
+    --vs-accent-ink: #062925;
+    --vs-selected: #d5f3eb;
+    --vs-link: #005e5b;
+    --vs-danger: #a70f21;
+    --vs-control: 18px;
+    --vs-group: 20px;
+    --pinstripes: repeating-conic-gradient(#c8202f0c 0 25%,transparent 0 50%) 0 0 / 32px 32px,var(--vs-page);
+    --bar: linear-gradient(#c72b3c,#bd172b 48%,#a40e20 51%,#8f0a18);
+    --bar-ink: #fffaf0;
+    --rim: #84202b;
+    --key: linear-gradient(#fff,#f1f3f5 48%,#ccd3db 52%,#e9edf0);
+    --key-ink: #81101b;
+    --action: linear-gradient(#a9f3e9,#61cbc2 49%,#3ab2ab 50%,#69d1ca);
+    --tabs: var(--bar);
+    --tab-ink: white;
+    --socket: #780e1b;
+    --lit: #a6fff5;
+    --card-shadow: 0 2px 0 #dcb892,0 3px 6px #52170d16;
+  }
+  & .screen .nav-bar h1, & .detail-titles strong, & .empty strong {
+    font-family: Georgia, serif; font-style: italic; font-weight: bold;
+  }
+  & .screen .nav-bar h1 { font-size: 26px; text-shadow: 0 2px #770b1b; }
+  & .screen .tab-bar .vs-brand { color: white; }
+  & .screen .tab-bar { border-top: 3px solid #cad0d5; }
+  & .screen .nav-bar { border-bottom: 3px solid #cad0d5; }
+  & .screen .albums { background: var(--pinstripes); }
+  & .album-row { padding-inline: 10px; background: var(--vs-panel); }
+  & .album-row strong { font-family: var(--heading); }
+  & .screen .section-header { background: #a81423; color: white; gap: 12px; }
+  & .section-header::after { content: ''; height: 100%; margin-left: auto; width: 64px; background: repeating-conic-gradient(#ffeed0 0 25%,transparent 0 50%) 0 0 / 16px 16px; }
+  & .screen .detail { background: var(--pinstripes); }
+  & .group-label, & .model-picker h2, & .dark-label { color: #901120; }
+  & .screen .alert { border: 3px solid #a81423; }
+  & .screen .ios-switch-knob { background: var(--key); }
+}
