@@ -101,6 +101,12 @@
   & .search-field svg * { stroke: var(--vs-secondary); }
   & .search-field input { color: var(--vs-ink); }
   & .scope-bar { flex-wrap: wrap; padding: var(--vs-3) 0 0; background: transparent; border: 0; gap: var(--vs-2); }
+  /* Phones: genres in one swipeable row, so records start above the fold. */
+  @media (max-width: 799px) {
+    & .scope-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); padding-bottom: 4px; scroll-padding-inline: var(--edge); }
+    & .scope-bar::-webkit-scrollbar { display: none; }
+    & .scope-bar button { flex: 0 0 auto; max-width: none; white-space: nowrap; }
+  }
   & .scope-bar button { max-width: 100%; overflow-wrap: anywhere; padding-inline: 12px; border-radius: var(--vs-pill); font-weight: 550; }
   & .scope-bar button.on { background: var(--vs-ink); color: var(--vs-page); font-weight: 700; }
   & .list-tools { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: var(--vs-2); }
@@ -358,7 +364,7 @@
   & .nav-bar .bar-btn { padding-inline: 10px; }
   & .nav-bar .bar-btn.icon { padding: 0; }
   & .nav-bar .bar-btn.done, & .screen .big-btn, & .screen .cell-btn, & .screen .pill-btn.on,
-  & .scope-bar button.on, & .alert-buttons button.primary, & .photo-icon {
+  & .scope-bar button.on, & .alert-buttons button.primary, & .photo-icon, & .gallery-controls button:nth-child(2) {
     color: var(--vs-accent-ink); background: var(--action); border: 1px solid var(--rim);
     box-shadow: inset 0 1px #fff5, 0 1px 2px #0003;
   }

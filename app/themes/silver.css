@@ -36,7 +36,7 @@
 }
 [data-theme="silver"] .deck-plate strong, [data-theme="silver"] .deck-plate span { text-shadow: 0 0 8px rgba(255,178,36,.55); }
 [data-theme="silver"] .deck-plate strong { font-family: var(--heading); font-size: 15px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-[data-theme="silver"] .deck-plate span { color: #c98a1a; }
+[data-theme="silver"] .deck-plate span { color: #ffd37a; text-shadow: 0 0 4px rgba(255,178,36,.35); }
 [data-theme="silver"] .deck-crate { background: linear-gradient(#050505, #131516); border-radius: 3px; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255,255,255,.7); }
 [data-theme="silver"] .deck-crate .cf-empty { color: #bfc4c8; }
 [data-theme="silver"] .deck-key {

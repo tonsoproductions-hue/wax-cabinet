@@ -30,7 +30,7 @@
     --card-shadow: 0 1px #fff, 0 2px 3px #192c441a;
   }
   & .nav-bar h1 { text-shadow: 0 -1px 1px #182d49; }
-  & .screen .nav-bar .bar-btn:not(.done) { background: linear-gradient(#637fa7,#405f89 49%,#2d4c75 50%,#3f6593); color: white; border-color: #223e63; }
+  & .screen .nav-bar .bar-btn:not(.done) { background: linear-gradient(#3f5e87,#405f89 49%,#2d4c75 50%,#3f6593); color: white; border-color: #223e63; }
   & .tab-item.active svg { fill: url(#tab-on); }
   & .screen .search-field { border-radius: var(--vs-pill); border-color: #8497ac; }
   & .screen .albums { background: var(--pinstripes); }
