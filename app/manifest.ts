@@ -3,13 +3,13 @@ import type { MetadataRoute } from "next";
 // Static so the iOS build (output: export) can include it.
 export const dynamic = "force-static";
 
-// Lets phones install Vinyl Sleeve to the home screen as a full-screen app.
+// Lets phones install Vinyl Cabinet to the home screen as a full-screen app.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vinyl Sleeve",
-    short_name: "Vinyl Sleeve",
+    name: "Vinyl Cabinet",
+    short_name: "Vinyl Cabinet",
     description: "A vinyl collection registry: photograph a cover, match the pressing on Discogs, file it away.",
-    start_url: "/",
+    start_url: "/app",
     display: "standalone",
     orientation: "portrait",
     background_color: "#000000",

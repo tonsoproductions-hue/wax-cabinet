@@ -1,0 +1,93 @@
+@font-face {
+  font-family: Geist;
+  src: url("./geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --vs-page: #f8f7f2;
+  --vs-panel: #fffefa;
+  --vs-soft: #eeede6;
+  --vs-line: #d9d8d0;
+  --vs-ink: #191916;
+  --vs-secondary: #595952;
+  --vs-accent: #ff602e;
+  --vs-accent-ink: #1a100b;
+  --vs-link: #ac330c;
+  --vs-selected: #ffebe0;
+  --vs-danger: #ac2424;
+  --vs-shadow: 0 12px 36px #231b1014, 0 2px 6px #231b100a;
+  --vs-black: #161614;
+  --vs-white: #fffefa;
+  --vs-sans: Geist, "Helvetica Neue", Arial, sans-serif;
+  --vs-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --vs-caption: .8125rem;
+  --vs-small: .875rem;
+  --vs-body: 1rem;
+  --vs-lead: 1.125rem;
+  --vs-title: 1.375rem;
+  --vs-heading: clamp(2rem, 4vw, 3.25rem);
+  --vs-display: clamp(3rem, 7.35vw, 6.75rem);
+  --vs-1: 4px;
+  --vs-2: 8px;
+  --vs-3: 12px;
+  --vs-4: 16px;
+  --vs-5: 20px;
+  --vs-6: 24px;
+  --vs-8: 32px;
+  --vs-12: 48px;
+  --vs-section: clamp(56px, 7vw, 100px);
+  --vs-gutter: clamp(20px, 6vw, 96px);
+  --vs-touch: 44px;
+  --vs-cover: 4px;
+  --vs-control: 10px;
+  --vs-group: 16px;
+  --vs-pill: 999px;
+  --vs-ease: 180ms ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vs-page: #181816;
+    --vs-panel: #22221f;
+    --vs-soft: #30302b;
+    --vs-line: #41413a;
+    --vs-ink: #faf8f0;
+    --vs-secondary: #c2c0b6;
+    --vs-link: #ff9669;
+    --vs-selected: #472b20;
+    --vs-danger: #ff9292;
+    --vs-shadow: 0 12px 36px #0005, 0 2px 6px #0003;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --vs-ease: 0s; }
+}
+
+/* The small label and the grooves form the shared product mark. */
+.vs-brand, .info-page .info-home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vs-2);
+  color: var(--vs-ink);
+  font: 760 var(--vs-title)/1 var(--vs-sans);
+  text-decoration: none;
+  letter-spacing: -.055em;
+}
+.vs-brand::before, .info-home::before, .studio-emblem {
+  content: '';
+  display: block;
+  width: 1.65em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--vs-black) 6%, var(--vs-accent) 7% 27%, transparent 28%),
+    repeating-radial-gradient(circle, var(--vs-black) 0 13%, #464644 14% 16%);
+  box-shadow: inset 0 0 0 1px var(--vs-ink);
+}
+:is(.lp-root, .info-page, [data-theme="studio"] .screen) :focus-visible {
+  outline: 3px solid var(--vs-link);
+  outline-offset: 2px;
+}

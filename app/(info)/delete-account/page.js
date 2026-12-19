@@ -1,6 +1,6 @@
-export const metadata = { title: 'Delete Your Account · Vinyl Sleeve' }
+import { SUPPORT_EMAIL } from '../pages'
 
-const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
+export const metadata = { title: 'Delete Your Account · Vinyl Cabinet' }
 
 export default function DeleteAccount() {
   return (
@@ -10,7 +10,7 @@ export default function DeleteAccount() {
 
       <h2>Delete your account in the app</h2>
       <ol>
-        <li>Open Vinyl Sleeve and tap the Settings gear (top left).</li>
+        <li>Open Vinyl Cabinet and tap the Settings gear (top left).</li>
         <li>Scroll to the bottom and tap <em>Delete Account</em>.</li>
         <li>Confirm when asked.</li>
       </ol>
@@ -40,11 +40,10 @@ export default function DeleteAccount() {
 
       <h2>What isn’t affected</h2>
       <ul>
+        <li>Settings saved on your device, such as your look and Scan Model. Sign out or clear the site’s data to remove them (see <a href="/cookies/">Cookies and Device Storage</a>).</li>
         <li>A CSV spreadsheet you exported earlier. It’s a file on your device, so it’s yours to keep or delete.</li>
         <li>Links or screenshots of your collection that other people already saved.</li>
       </ul>
-
-      <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/support/">Support</a></p>
     </>
   )
 }

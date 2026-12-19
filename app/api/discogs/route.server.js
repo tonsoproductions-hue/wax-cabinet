@@ -23,7 +23,7 @@ export async function GET(request) {
     resp = await fetch(url, {
       headers: {
         Authorization: `Discogs token=${process.env.DISCOGS_TOKEN}`,
-        'User-Agent': 'VinylSleeve/1.0 +https://vinylsleeve.vercel.app'
+        'User-Agent': 'VinylCabinet/1.0 +https://vinylcabinet.vercel.app'
       },
       // Don't let a slow Discogs keep the Import screen waiting.
       signal: AbortSignal.timeout(10_000),

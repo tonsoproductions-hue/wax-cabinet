@@ -1,19 +1,15 @@
-export const metadata = { title: 'Privacy Policy · Vinyl Sleeve' }
+import { SUPPORT_EMAIL, UPDATED } from '../pages'
 
-const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
+export const metadata = { title: 'Privacy Policy · Vinyl Cabinet' }
 
 export default function Privacy() {
   return (
     <>
       <h1>Privacy Policy</h1>
-      <p className="updated">Last updated November 9, 2026</p>
-
-      <nav className="info-nav">
-        <a href="/support/">Support</a> · <a href="/terms/">Terms of Use</a> · <a href="/delete-account/">Delete Your Account</a>
-      </nav>
+      <p className="updated">Last updated {UPDATED}</p>
 
       <h2>Summary</h2>
-      <p>Vinyl Sleeve helps you catalogue your vinyl records. It is run by Tonso Productions (“we”). In short:</p>
+      <p>Vinyl Cabinet helps you catalogue your vinyl records. It is run by Tonso Productions (“we”). In short:</p>
       <ul>
         <li>We store your email address and the records, wish-list items and cover photos you add, so the app can work.</li>
         <li>Your collection is public to anyone with your link by default. You can turn that off in Settings.</li>
@@ -54,7 +50,7 @@ export default function Privacy() {
             <td>Supabase (database)</td>
           </tr>
           <tr>
-            <td>A lookup log: your user ID, time, which AI model answered, how much text it processed and what it cost</td>
+            <td>A lookup log: your user ID, time, which AI model answered (which depends on the Scan Model you choose), how much text it processed and what it cost</td>
             <td>To enforce the limit of 40 lookups per 24 hours and to control costs</td>
             <td>Supabase (database)</td>
           </tr>
@@ -73,9 +69,11 @@ export default function Privacy() {
 
       <h2>What stays on your device</h2>
       <ul>
-        <li>Your chosen appearance (Classic iPod or Wood Hi-Fi) and player colour are saved on your device and never sent to us.</li>
-        <li>A sign-in token is saved on your device so you stay signed in. It’s sent only to our own servers, to prove requests come from you.</li>
+        <li>Your chosen appearance and player colour are saved on your device and never sent to us.</li>
+        <li>Your chosen Scan Model is saved on your device. Its name (such as “Auto” or “Fast”) is sent with each lookup so we know which model to use.</li>
+        <li>A sign-in token is saved on your device so you stay signed in. It’s sent only to our own servers and our sign-in provider, to prove requests come from you.</li>
       </ul>
+      <p>The full list is on <a href="/cookies/">Cookies and Device Storage</a>.</p>
       <p>On iPhone, the app asks permission before using the <strong>Camera</strong> or <strong>Photo Library</strong>, and only when you choose to photograph or pick a cover. It uses <strong>Motion</strong> for shake-to-shuffle. Motion data is read on your device, and it is never stored or sent anywhere.</p>
 
       <h2>What we do not collect</h2>
@@ -92,9 +90,9 @@ export default function Privacy() {
       <p><strong>Cover photos are different.</strong> They live in a public storage bucket, so anyone who has a photo’s web address can open it, even when your collection is private. Please don’t photograph anything private.</p>
 
       <h2>Service providers</h2>
-      <p>We use these companies to run Vinyl Sleeve:</p>
+      <p>We use these companies to run Vinyl Cabinet:</p>
       <ul>
-        <li><strong>Anthropic (Claude API)</strong> reads the cover photo you scan, or the words and optional hint you type, to identify the album. This is sent through our server for that request only. Under Anthropic’s commercial API terms, inputs are not used to train its models. Lookups require you to be signed in.</li>
+        <li><strong>Anthropic (Claude API)</strong> reads the cover photo you scan, or the words and optional hint you type, to identify the album. This is sent through our server for that request only. Under Anthropic’s commercial API terms, inputs are not used to train its models. Lookups require you to be signed in. <a href="/ai/">How We Use AI</a> has more detail.</li>
         <li><strong>Discogs</strong> receives artist and title search terms and release IDs from our server, not your identity, and returns pressings, tracklists, cover images and price suggestions.</li>
         <li><strong>Supabase</strong> provides sign-in, the database and file storage. It also sends the sign-in emails, possibly through an email delivery provider such as Resend.</li>
         <li><strong>Vercel</strong> hosts the website and the app’s servers, and keeps standard server logs, including IP addresses.</li>
@@ -129,7 +127,7 @@ export default function Privacy() {
       <p>Our providers are US-based companies, so your data may be processed in the United States and other countries whose data protection laws may differ from yours.</p>
 
       <h2>Children</h2>
-      <p>Vinyl Sleeve isn’t directed at children under 13, and we don’t knowingly collect their information. If you believe a child has given us data, email us and we’ll delete it.</p>
+      <p>Vinyl Cabinet isn’t directed at children under 13, and we don’t knowingly collect their information. If you believe a child has given us data, email us and we’ll delete it.</p>
 
       <h2>Changes to this policy</h2>
       <p>If we change this policy, we’ll update the date at the top. If a change is significant, we’ll say what changed at the top of this page.</p>

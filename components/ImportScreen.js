@@ -4,6 +4,7 @@ import { supabase, authHeaders, apiUrl } from '@/lib/supabase'
 import { GENRES, CONDITIONS } from '@/lib/genres'
 import { Chevron, Spinner } from '@/components/ui'
 import { rotateImage } from '@/lib/images'
+import { getScanMode } from '@/lib/models'
 
 const EMPTY_FORM = {
   artist: '', title: '', year: '', genre: 'Jazz',
@@ -143,7 +144,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
       const resp = await fetch(apiUrl('/api/claude'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
-        body: JSON.stringify({ ...source, retry, hint: withHint || undefined, rejected: skip?.length ? skip : undefined }),
+        body: JSON.stringify({ ...source, scanMode: getScanMode(), retry, hint: withHint || undefined, rejected: skip?.length ? skip : undefined }),
         signal: req.controller.signal,
       })
       const { error, album, identifiedBy: model, repeated } = await resp.json()
@@ -369,7 +370,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
           onDragLeave={() => setDragging(false)}
           onDrop={e => { e.preventDefault(); setDragging(false); handleFile(e.dataTransfer.files[0]) }}
         >
-          <input type="file" accept="image/*" hidden onChange={e => { handleFile(e.target.files[0]); e.target.value = '' }} />
+          <input type="file" accept="image/*" className="photo-input" onChange={e => { handleFile(e.target.files[0]); e.target.value = '' }} />
           <span className="photo-icon">
             <svg viewBox="0 0 30 30" fill="#4a4a4a" aria-hidden="true">
               <path fillRule="evenodd" d="M5 9h3.2l2-3h7.6l2 3H23a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 23 23H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 9zm9 2.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10z" />
@@ -383,7 +384,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
         </label>
         <form className="cell field compose" onSubmit={searchByText}>
           <span className="field-label">Name</span>
-          <input type="search" value={searchText} onChange={e => setSearchText(e.target.value)} maxLength={300} enterKeyHint="search" placeholder="Artist, album or a description" />
+          <input aria-label="Artist, album or a description" type="search" value={searchText} onChange={e => setSearchText(e.target.value)} maxLength={300} enterKeyHint="search" placeholder="Artist, album or a description" />
           <button className="cell-btn" type="submit" disabled={!searchText.trim()}>Find</button>
         </form>
       </div>
@@ -468,13 +469,13 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
               // A typed search is already the hint, so this is only for photos.
               <form className="cell field compose" onSubmit={askWithHint}>
                 <span className="field-label">Hint</span>
-                <input value={hint} onChange={e => setHint(e.target.value)} maxLength={300} enterKeyHint="send" placeholder="e.g. Blue Note, 1965" />
+                <input aria-label="Hint" value={hint} onChange={e => setHint(e.target.value)} maxLength={300} enterKeyHint="send" placeholder="e.g. Blue Note, 1965" />
                 <button className="cell-btn" type="submit" disabled={!hint.trim()}>Ask</button>
               </form>
             )}
             <form className="cell field compose" onSubmit={searchDiscogsYourself}>
               <span className="field-label">Discogs</span>
-              <input type="search" value={discogsQuery} onChange={e => setDiscogsQuery(e.target.value)} enterKeyHint="search" placeholder="Artist, title or catalogue no." />
+              <input aria-label="Search Discogs" type="search" value={discogsQuery} onChange={e => setDiscogsQuery(e.target.value)} enterKeyHint="search" placeholder="Artist, title or catalogue no." />
               <button className="cell-btn" type="submit" disabled={!discogsQuery.trim()}>Search</button>
             </form>
           </div>

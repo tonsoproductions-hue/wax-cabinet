@@ -1,4 +1,4 @@
-import { identifyCover, identifyFromText, configuredModels, retryModels } from '@/lib/vision'
+import { identifyCover, identifyFromText, modelsForScan } from '@/lib/vision'
 import { supabaseForRequest, signInRequired } from '@/lib/supabase-server'
 
 // Each scan costs a fraction of a cent (Haiku 5.5 ~$0.0001, Sonnet ~$0.003), but
@@ -44,11 +44,13 @@ export async function POST(request) {
     )
   }
 
+  // The person's chosen scan mode picks the models (Auto = the configured
+  // cascade). "Ask again" goes straight to that mode's stronger models, with
+  // the owner's hint and the answers they rejected (both length-capped above).
+  const { mode, models } = modelsForScan(body.scanMode, { retry: !!retry })
+
   let result
   try {
-    // "Ask again" goes straight to the stronger models, with the owner's
-    // hint and the answers they rejected (both length-capped above).
-    const models = retry ? retryModels() : configuredModels()
     result = text
       ? await identifyFromText(text, { models, rejected })
       : await identifyCover(base64, mediaType, { models, hint, rejected })
@@ -73,5 +75,5 @@ export async function POST(request) {
   // right). Flag it so the app can say so rather than look like nothing happened.
   const same = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
   const repeated = rejected.some(r => same(r) === same(`${album.artist} — ${album.title}`))
-  return Response.json({ album, confidence, identifiedBy: result.modelName, repeated })
+  return Response.json({ album, confidence, identifiedBy: result.modelName, scanMode: mode, repeated })
 }

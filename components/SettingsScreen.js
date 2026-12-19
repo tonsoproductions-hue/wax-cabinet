@@ -4,6 +4,7 @@ import { supabase, authHeaders, apiUrl } from '@/lib/supabase'
 import { downloadCsv, shareUrl, shareLink } from '@/lib/export'
 import { authRedirectUrl } from '@/lib/native'
 import { NavBar, Chevron, Spinner } from '@/components/ui'
+import ModelPicker from '@/components/ModelPicker'
 import { THEMES } from '@/lib/themes'
 import { useTheme, setTheme } from '@/lib/use-theme'
 
@@ -109,7 +110,7 @@ function SignInForm({ onBack, backLabel = 'Settings', ask }) {
 
 function Switch({ on, onChange, disabled }) {
   return (
-    <button type="button" role="switch" aria-checked={on} className={`ios-switch${on ? ' on' : ''}`} onClick={() => onChange(!on)} disabled={disabled}>
+    <button type="button" role="switch" aria-label="Public Collection" aria-checked={on} className={`ios-switch${on ? ' on' : ''}`} onClick={() => onChange(!on)} disabled={disabled}>
       <span className="ios-switch-track"><span>ON</span><span>OFF</span></span>
       <span className="ios-switch-knob" />
     </button>
@@ -179,7 +180,7 @@ export default function SettingsScreen({ user, view, setView, onClose, albums, s
     }
     const url = shareUrl(shareOwnerId, shareGenre)
     const what = shareGenre === 'All' ? 'vinyl collection' : `${shareGenre} records`
-    const result = await shareLink({ title: 'Vinyl Sleeve', text: `Browse my ${what} on Vinyl Sleeve`, url })
+    const result = await shareLink({ title: 'Vinyl Cabinet', text: `Browse my ${what} on Vinyl Cabinet`, url })
     if (result === 'copied') ask('Link Copied', url)
     else if (result === 'failed') ask('Share Link', url)
   }
@@ -237,6 +238,8 @@ export default function SettingsScreen({ user, view, setView, onClose, albums, s
         </div>
         <div className="group-footer">Changes the look of the whole app on this device.</div>
 
+        <ModelPicker />
+
         <div className="group-label">Export</div>
         <div className="group">
           <button className="cell" onClick={() => downloadCsv(albums)} disabled={albums.length === 0}>
@@ -293,7 +296,7 @@ export default function SettingsScreen({ user, view, setView, onClose, albums, s
         )}
 
         <div className="group-footer" style={{ marginTop: 8 }}>
-          Vinyl Sleeve · Covers read by Claude · Pressings from Discogs
+          Vinyl Cabinet · Covers read by Claude · Pressings from Discogs
         </div>
       </div>
     </>

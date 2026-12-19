@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Vinyl Sleeve</string>
+	<string>Vinyl Cabinet</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,10 +24,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.tonsoproductions.vinylsleeve</string>
+			<string>com.tonsoproductions.vinylcabinet</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>vinylsleeve</string>
+				<string>vinylcabinet</string>
 			</array>
 		</dict>
 	</array>
@@ -38,11 +38,11 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Vinyl Sleeve uses the camera to photograph record covers so it can identify them.</string>
+	<string>Vinyl Cabinet uses the camera to photograph record covers so it can identify them.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Shake your phone to shuffle to a random record.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Vinyl Sleeve reads the cover photos you choose so it can identify your records.</string>
+	<string>Vinyl Cabinet reads the cover photos you choose so it can identify your records.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1,11 +1,11 @@
-# Vinyl Sleeve
+# Vinyl Cabinet
 
-A vinyl collection app with two looks to choose from: an iPhone OS 3 / iPod
-nano skin and a walnut hi-fi with a turntable. Photograph a
-record cover; Claude identifies it, Discogs finds the pressing, tracklist and
-price, and it's filed in your crate. Browse as an iPod-style list or in Cover
-Flow on a click-wheel nano, shuffle to pick something to play, export to CSV
-and share a read-only link.
+A vinyl collection app with three looks. Studio opens by default with a
+sleeve gallery and light and dark modes. Classic iPod and Wood Hi-Fi are
+available in Settings. Photograph a record cover and Claude identifies it.
+Choose a pressing from Discogs to save the tracklist and price in your crate.
+Browse the list or flip through covers, shuffle to pick something to play,
+export to CSV and share a read-only link.
 
 Runs as a website on Vercel and as an iPhone app (Capacitor) from the same code.
 
@@ -29,13 +29,16 @@ npm run dev                  # http://localhost:3000  (add ?demo for a sample cr
 
 | Path | |
 |---|---|
-| `app/page.js` | the app shell: tabs, auth state, data loading |
-| `components/Landing.js`, `lib/landing.js`, `app/landing.css` | the public home page signed-out visitors see around the live app |
+| `components/VinylApp.js` | the app shell: tabs, auth state, data loading (`app/app/page.js` on the website, `app/page.js` in the iOS build) |
+| `components/Landing.js`, `lib/landing.js`, `app/landing.css` | the website's home page at `/`; the app itself is `components/VinylApp.js`, at `/app` |
 | `components/` | Albums list, Now Playing, Import, Settings, nano + Cover Flow |
 | `app/api/*/route.server.js` | server routes (left out of the iOS build) |
-| `lib/themes.js`, `app/themes/` | swappable looks (Classic iPod, Wood Hi-Fi); Settings → Appearance |
-| `app/(info)/` | privacy policy, terms, account deletion and support pages |
+| `lib/themes.js`, `app/themes/` | swappable looks (Studio, Classic iPod, Wood Hi-Fi); Settings → Appearance |
+| `docs/DESIGN.md`, `app/design/` | shared design rules, tokens, type and document styles |
+| `app/(info)/` | help and legal pages |
 | `lib/vision.js` | cover identification: cheapest model first, configurable via `VISION_MODELS` |
+| `lib/models.js`, `components/ModelPicker.js` | Settings → Scan Model: Auto / Fast / Balanced / Most Accurate; limit with `SCAN_MODES` |
+| `app/(info)/pages.js` | the list of help and legal pages (support, FAQ, AI, privacy, terms, acceptable use, cookies, accessibility, delete account) |
 | `lib/native.js` | Capacitor bridges (haptics, share, files, sign-in links) with web fallbacks |
 | `supabase/` | `schema.sql` for a fresh project, `migrations/` for the live one |
 | `ios/` | Capacitor iOS project |
