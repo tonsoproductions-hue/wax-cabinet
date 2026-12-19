@@ -98,19 +98,9 @@ html:has(.lp-root) body {
 .lp-root h3 { display: flex; align-items: center; gap: var(--vs-3); font-size: var(--vs-title); letter-spacing: -.035em; margin: var(--vs-4) 0 var(--vs-2); }
 .lp-root h3 span { font: 600 var(--vs-small) var(--vs-mono); color: var(--vs-link); letter-spacing: normal; }
 .lp-step-icon { display: block; }
-.lp-preview { aspect-ratio: 1.8; background: var(--vs-soft); border-radius: var(--vs-group); display: grid; place-items: center; overflow: hidden; }
-.lp-preview > div { width: 74%; height: 100%; position: relative; }
-.lp-preview i { position: absolute; display: block; }
-.lp-preview.studio i { width: 46%; aspect-ratio: 1; top: 19%; left: 27%; background: url(/after-hours.webp) center/cover; box-shadow: var(--vs-shadow); }
-.lp-preview.studio i:first-child { left: 5%; transform: rotate(-12deg); filter: hue-rotate(165deg); }
-.lp-preview.studio i:nth-child(2) { left: 49%; transform: rotate(12deg); filter: grayscale(1); }
-.lp-preview.ipod { background: repeating-linear-gradient(90deg,#c5ccd4 0 5px,#cbd2d8 5px 7px); }
-.lp-preview.ipod > div { background: linear-gradient(90deg,#92969c,#f0f2f4 12%,#d4d6d8 85%,#909296); width: 40%; top: 12%; height: 127%; border-radius: 6% 6% 0 0; box-shadow: var(--vs-shadow); }
-.lp-preview.ipod i:first-child { inset: 6% 7% 53%; background: url(/after-hours.webp) center/auto 85% no-repeat black; border-radius: 5%; }
-.lp-preview.ipod i:last-child { width: 70%; aspect-ratio: 1; border-radius: 50%; left: 15%; top: 53%; background: radial-gradient(circle,transparent 27%,white 28%); }
-.lp-preview.wood { background: repeating-linear-gradient(1deg, #0001 0 1px, transparent 1px 5px),linear-gradient(117deg,#7c4f2d,#ac764b,#754424); }
-.lp-preview.wood i:first-child { width: 63%; aspect-ratio: 1; top: 8%; left: 8%; border-radius: 50%; background: radial-gradient(circle, #eee 2%,#cf9c4a 3% 25%, transparent 26%),repeating-radial-gradient(circle,#121212 0 2px,#292929 2px 3px); box-shadow: 0 0 0 4px #291910; }
-.lp-preview.wood i:last-child { width: 4%; height: 74%; top: 12%; right: 9%; border-radius: var(--vs-pill); background: linear-gradient(90deg,#bc8637,#f8dda1,#a3793d); transform-origin: top; transform: rotate(22deg); box-shadow: 4px 3px 6px #0006; }
+.lp-root .theme-preview { width: 100%; }
+.lp-root #themes .lp-grid { row-gap: var(--vs-8); }
+
 #faq { display: grid; gap: var(--vs-6); }
 #faq a { color: var(--vs-link); margin-top: var(--vs-2); }
 .lp-root details { border-bottom: 1px solid var(--vs-line); }

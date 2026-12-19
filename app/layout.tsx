@@ -3,9 +3,16 @@ import { DEFAULT_THEME, THEMES, THEME_BOOT_SCRIPT } from "@/lib/themes";
 import { LANDING_ENABLED, LANDING_BOOT_SCRIPT } from "@/lib/landing";
 import "./design/tokens.css";
 import "./globals.css";
-// One stylesheet per extra look; each only applies under its own
-// [data-theme] attribute. See lib/themes.js.
+// Common screen layouts followed by each look. See lib/themes.js.
+import "./themes/shared.css";
+import "./themes/ipod.css";
 import "./themes/wood.css";
+import "./themes/silver.css";
+import "./themes/jukebox.css";
+import "./themes/diner.css";
+import "./themes/press.css";
+import "./themes/scrapbook.css";
+import "./themes/diary.css";
 import "./themes/studio.css";
 import "./design/documents.css";
 // The public home page (components/Landing.js).

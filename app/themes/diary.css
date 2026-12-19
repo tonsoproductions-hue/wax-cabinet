@@ -1,0 +1,112 @@
+/* Petal Diary: a ruled blush notebook (romantic, italic serif) with a sage ribbon and a pink suitcase
+   record player for the browse tab (components/Deck.js, re-dressed). */
+[data-theme="diary"] {
+  & .device {
+    --font: "Avenir Next", var(--vs-sans);
+    --heading: Georgia, "Iowan Old Style", serif;
+    --vs-page: #fff6f6;
+    --vs-panel: #fffbfb;
+    --vs-soft: #fde6ea;
+    --vs-line: #f1cfd6;
+    --vs-ink: #3b2228;
+    --vs-secondary: #6c4851;
+    --vs-accent: #a9cfae;
+    --vs-accent-ink: #1b3320;
+    --vs-selected: #fde6ea;
+    --vs-link: #a8345a;
+    --vs-danger: #b3261e;
+    --vs-control: 999px;
+    --vs-group: 16px;
+    --ruled: repeating-linear-gradient(#fff6f6 0 31px, #f4d6dc 31px 32px);
+    --pinstripes: var(--ruled);
+    --bar: linear-gradient(#f9cbd5, #f3b0c0);
+    --bar-ink: #4a1626;
+    --rim: #e8a2b4;
+    --key: #fffbfb;
+    --key-ink: #a8345a;
+    --action: linear-gradient(#d4e9d5, #a9cfae);
+    --tabs: #fff0f3;
+    --tab-ink: #6c4851;
+    --lit: #a8345a;
+    --socket: #fde0e6;
+    --card-shadow: 0 1px 0 #f1cfd6, 0 6px 16px #a8345a12;
+  }
+
+  /* Ruled notebook paper. */
+  & .screen :is(.albums, .pinstripes, .detail) { background: var(--ruled); background-attachment: local; }
+  & .screen .nav-bar { border-bottom: 0; box-shadow: 0 3px 0 #a9cfae; }
+  & .screen .nav-bar h1 { font-family: var(--heading); font-style: italic; font-size: 26px; font-weight: 700; letter-spacing: 0; text-shadow: 0 1px 0 #fff8; }
+  & .screen .tab-bar { border-top: 3px solid #a9cfae; box-shadow: none; }
+  & .screen .tab-item.active { box-shadow: none; }
+  & .screen .search-field { box-shadow: none; border: 1.5px solid #f1cfd6; }
+  & .screen .scope-bar button { border-color: #f1cfd6; box-shadow: none; }
+
+  /* Section headers are sage ribbon bookmarks with a heart. */
+  & .screen .section-header {
+    background: #a9cfae; color: #1b3320; border: 0; border-radius: 0 999px 999px 0;
+    width: fit-content; min-width: 70px; height: 28px; padding: 0 18px 0 12px; gap: 8px; align-items: center;
+    font: italic 700 17px var(--heading); letter-spacing: 0; margin: 10px 0 4px -6px;
+  }
+  & .screen .section-header::before { content: '♥'; color: #8c1f45; font-style: normal; font-size: 13px; }
+
+  & .album-row { border-color: #f4d6dc; }
+  & .album-row :is(img, .art-ph) { border-radius: 10px; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #f1cfd6, var(--card-shadow); }
+  & .album-row strong { font-family: var(--heading); font-style: italic; font-size: 18px; letter-spacing: 0; }
+  & .section-index button { font-family: var(--heading); font-style: italic; }
+
+  & :is(.group, .model-picker [role="radiogroup"], .dark-list) { border: 1.5px solid #f1cfd6; border-radius: 16px; }
+  & .group-label, & .model-picker h2, & .dark-label { color: #a8345a; font: italic 700 18px var(--heading); letter-spacing: 0; text-transform: none; }
+  & .screen .alert { border: 2px solid #f3b0c0; border-radius: 22px; }
+  & .empty strong { font-family: var(--heading); font-style: italic; font-size: 2rem; letter-spacing: 0; }
+
+  /* Album detail: the cover framed like a pressed-flower page. */
+  & .screen .detail-art :is(img, .art-ph) { border-radius: 14px; box-shadow: 0 0 0 8px #fff, 0 0 0 10px #f1cfd6, 0 14px 30px #a8345a26; }
+  & .screen .detail .detail-titles strong { font-family: var(--heading); font-style: italic; font-size: 32px; font-weight: 700; letter-spacing: 0; }
+}
+
+/* ── Pink suitcase record player ─────────────────────────────── */
+[data-theme="diary"] .deck-stage {
+  background: radial-gradient(circle, #f6c9d3 2px, transparent 2.5px) 0 0 / 22px 22px, linear-gradient(#fff6f6, #fde6ea);
+}
+[data-theme="diary"] .deck {
+  border-radius: 26px;
+  background: radial-gradient(circle, #ffffff40 1.5px, transparent 2px) 0 0 / 10px 10px, linear-gradient(160deg, #f7b8c6, #ee9db0 60%, #e48ea3);
+  box-shadow: inset 0 0 0 6px #f7b8c6, inset 0 0 0 7.5px #fff9, 0 0 0 2px #d97f96, 0 18px 34px #a8345a40;
+}
+[data-theme="diary"] .deck-platter { background: radial-gradient(circle, #e4f1e5 0 62%, #a9cfae 63%); box-shadow: inset 0 0 0 3px #fff, 0 3px 8px #a8345a40; }
+[data-theme="diary"] .deck-record { background: repeating-radial-gradient(circle, #3b2228 0 1.2px, #4d2f36 1.2px 2.4px); }
+[data-theme="diary"] .deck-label { background: #f6b3cd; box-shadow: 0 0 0 2px #3b2228, 0 0 0 4px #fff; }
+[data-theme="diary"] .deck-arm { background: radial-gradient(circle at 45% 35%, #fff, #f7d5dd 55%, #d98fa3); box-shadow: 0 2px 4px #a8345a55; }
+[data-theme="diary"] .deck-arm i { background: linear-gradient(90deg, #e9e3e4, #fff 45%, #ddd4d6); }
+[data-theme="diary"] .deck-arm i::after { background: #a8345a; }
+[data-theme="diary"] .deck-plate {
+  background: #fffbfb; border: 1.5px solid #e48ea3; border-radius: 14px; box-shadow: inset 0 1px 0 #fff, 0 2px 4px #a8345a22; color: #3b2228;
+}
+[data-theme="diary"] .deck-plate strong { font: italic 700 17px Georgia, serif; text-shadow: none; }
+[data-theme="diary"] .deck-plate span { color: #6c4851; text-shadow: none; }
+[data-theme="diary"] .deck-crate { background: linear-gradient(#f9dfe5, #f2cbd4); border-radius: 14px; box-shadow: inset 0 2px 6px #a8345a33; }
+[data-theme="diary"] .deck-crate .cf-item .reflection { display: none; }
+[data-theme="diary"] .deck-key {
+  border: 0; border-radius: 999px; background: #fffbfb; color: #a8345a; text-shadow: none;
+  box-shadow: 0 3px 0 #d97f96, 0 4px 8px #a8345a33;
+}
+[data-theme="diary"] .deck-key:not(:disabled):active { transform: translateY(3px); box-shadow: 0 0 0 #d97f96; }
+[data-theme="diary"] .deck-knob { background: #fffbfb; box-shadow: inset 0 0 0 3px #f7b8c6, 0 3px 0 #d97f96; }
+[data-theme="diary"] .deck-knob:focus-visible { box-shadow: inset 0 0 0 3px #f7b8c6, 0 0 0 3px #a8345a; }
+[data-theme="diary"] .deck-knob-cap { background: repeating-conic-gradient(#1b332018 0 4deg, transparent 4deg 10deg), radial-gradient(circle at 42% 32%, #e4f1e5, #a9cfae 60%, #7fae86); box-shadow: 0 2px 4px #1b332033; }
+[data-theme="diary"] .deck-knob-cap i { background: #fff; }
+[data-theme="diary"] .deck-hint { color: #6c4851; background: #fff6f6e6; border-radius: 999px; padding: 6px 16px; }
+
+@media (min-width: 860px) {
+  [data-theme="diary"] .browser-sleeve { color: var(--vs-ink); font-family: Georgia, serif; }
+  [data-theme="diary"] .browser-sleeve strong { font-style: italic; font-size: 32px; }
+  [data-theme="diary"] .browser-sleeve span { color: var(--vs-secondary); }
+  [data-theme="diary"] .browser-sleeve :is(img, .art-ph) { border-radius: 16px; box-shadow: 0 0 0 10px #fff, 0 0 0 12px #f1cfd6, 0 18px 36px #a8345a30; }
+}
+
+/* Miniature: a pink suitcase player on ruled paper. */
+.theme-preview.diary { background: repeating-linear-gradient(var(--page) 0 9px, #f4d6dc 9px 10px); }
+.theme-preview.diary > span { width: 64%; height: 76%; border-radius: 14px; background: var(--bar); box-shadow: inset 0 0 0 3px #fff8, 0 4px 10px #a8345a40; }
+.theme-preview.diary i:first-child { width: 52%; aspect-ratio: 1; top: 12%; left: 9%; border-radius: 50%; background: radial-gradient(circle, #f6b3cd 0 24%, #3b2228 25% 92%, var(--accent) 93%); }
+.theme-preview.diary i:nth-child(2) { width: 6%; height: 58%; top: 10%; right: 18%; border-radius: 99px; background: #fff; transform: rotate(18deg); }
+.theme-preview.diary i:last-child { width: 22%; aspect-ratio: 1; right: 8%; bottom: 10%; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px #fff; }

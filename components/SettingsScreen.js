@@ -5,6 +5,7 @@ import { downloadCsv, shareUrl, shareLink } from '@/lib/export'
 import { authRedirectUrl } from '@/lib/native'
 import { NavBar, Chevron, Spinner } from '@/components/ui'
 import ModelPicker from '@/components/ModelPicker'
+import ThemePreview from '@/components/ThemePreview'
 import { THEMES } from '@/lib/themes'
 import { useTheme, setTheme } from '@/lib/use-theme'
 
@@ -222,16 +223,22 @@ export default function SettingsScreen({ user, view, setView, onClose, albums, s
         )}
 
         <div className="group-label">Appearance</div>
-        <div className="group" role="radiogroup" aria-label="Appearance">
+        <div className="appearance" role="radiogroup" aria-label="Appearance"
+          onKeyDown={event => {
+            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
+            if (!step) return
+            event.preventDefault()
+            const options = Array.from(event.currentTarget.children)
+            const next = options[(options.indexOf(event.target) + step + options.length) % options.length]
+            next.click()
+            next.focus()
+          }}
+        >
           {Object.values(THEMES).map(t => (
-            <button key={t.id} className="cell" role="radio" aria-checked={t.id === theme.id} onClick={() => setTheme(t.id)}>
-              <span className="theme-swatch" aria-hidden="true">
-                {t.swatch.map(c => <i key={c} style={{ background: c }} />)}
-              </span>
-              <span className="grow">
-                {t.name}
-                <small>{t.blurb}</small>
-              </span>
+            <button key={t.id} className="theme-card" role="radio" aria-checked={t.id === theme.id}
+              tabIndex={t.id === theme.id ? 0 : -1} onClick={() => setTheme(t.id)}>
+              <ThemePreview theme={t} />
+              <span>{t.name}</span>
               {t.id === theme.id && <span className="check" aria-hidden="true">✓</span>}
             </button>
           ))}

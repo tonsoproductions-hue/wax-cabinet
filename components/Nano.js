@@ -1,6 +1,6 @@
 'use client'
 import { useRef } from 'react'
-import { CoverArt } from '@/components/ui'
+import { BrowserSleeve, CoverArt } from '@/components/ui'
 import { isNative, hapticTick } from '@/lib/native'
 
 export const NANO_COLORS = {
@@ -214,6 +214,7 @@ export default function Nano({ albums, index, setIndex, color, setColor, onSelec
 
   return (
     <div className="nano-stage">
+      <BrowserSleeve album={current} onSelect={onSelect} />
       <div className={`nano${color === 'black' ? ' black' : ''}`} style={{ '--nano': NANO_COLORS[color] }}>
         <div className="nano-screen">
           <div className="nano-header">
@@ -234,7 +235,7 @@ export default function Nano({ albums, index, setIndex, color, setColor, onSelec
       </div>
       <div className="swatches">
         {Object.entries(NANO_COLORS).map(([name, hex]) => (
-          <button key={name} className={`swatch${name === color ? ' on' : ''}`} style={{ background: hex }} aria-label={`${name} nano`} onClick={() => setColor(name)} />
+          <button key={name} className={`swatch${name === color ? ' on' : ''}`} aria-pressed={name === color} style={{ '--finish': hex }} aria-label={`${name} nano`} onClick={() => setColor(name)} />
         ))}
       </div>
       <div className="nano-hint">Spin the wheel or drag the covers. Center button opens an album, ▶❙❙ shuffles, MENU goes back to Albums.</div>

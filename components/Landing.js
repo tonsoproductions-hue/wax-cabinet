@@ -1,3 +1,4 @@
+import ThemePreview from '@/components/ThemePreview'
 import Link from 'next/link'
 import { THEMES } from '@/lib/themes'
 import { INFO_PAGES } from '@/app/(info)/pages'
@@ -104,9 +105,7 @@ export default function Landing() {
           <ul className="lp-grid">
             {Object.values(THEMES).map(t => (
               <li key={t.id}>
-                <div className={'lp-preview ' + t.id} aria-hidden="true">
-                  <div><i /><i /><i /></div>
-                </div>
+                <ThemePreview theme={t} />
                 <h3>{t.name}</h3>
                 <p>{t.blurb}</p>
               </li>
