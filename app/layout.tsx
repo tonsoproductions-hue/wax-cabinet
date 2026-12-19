@@ -11,6 +11,8 @@ import "./themes/silver.css";
 import "./themes/jukebox.css";
 import "./themes/diner.css";
 import "./themes/press.css";
+import "./themes/scrapbook.css";
+import "./themes/diary.css";
 import "./themes/studio.css";
 import "./design/documents.css";
 // The public home page (components/Landing.js).
