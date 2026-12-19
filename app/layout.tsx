@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { DEFAULT_THEME, THEMES, THEME_BOOT_SCRIPT } from "@/lib/themes";
 import { LANDING_ENABLED, LANDING_BOOT_SCRIPT } from "@/lib/landing";
+import "./design/tokens.css";
 import "./globals.css";
 // One stylesheet per extra look; each only applies under its own
 // [data-theme] attribute. See lib/themes.js.
 import "./themes/wood.css";
+import "./themes/studio.css";
+import "./design/documents.css";
 // The public home page (components/Landing.js).
 import "./landing.css";
 

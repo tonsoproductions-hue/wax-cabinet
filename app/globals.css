@@ -845,3 +845,32 @@ a.cell:active { background: var(--ios-gloss-blue); color: #fff; }
   .info-page table { display: block; overflow-x: auto; }
   .info-page th, .info-page td { min-width: 130px; }
 }
+
+/* Keep the native file chooser keyboard accessible through its visible label. */
+.photo-cell { position: relative; }
+.photo-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.photo-cell:focus-within { outline: 3px solid var(--value-blue); outline-offset: -4px; }
+.studio-emblem { display: none; }
+
+/* Scan model rows follow the active Settings palette, including legacy themes. */
+.model-picker h2 { margin: 20px 20px 7px; color: var(--label-blue); font-size: 17px; }
+.model-picker-intro { margin: 0 20px 12px; color: var(--label-blue); font-size: 14px; line-height: 1.5; }
+.model-picker [role="radiogroup"] {
+  overflow: hidden; margin: 0 10px 20px;
+  border: 1px solid var(--group-border); border-radius: 10px;
+  background: var(--paper, white); color: var(--ink, black);
+}
+.model-option {
+  width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 3px 8px;
+  padding: 12px; background: transparent; color: inherit; text-align: left; border: 0;
+}
+.model-option + .model-option { border-top: 1px solid var(--cell-border); }
+.model-option-name { font-size: 16px; font-weight: 650; }
+.model-option-blurb, .model-option-meta { grid-column: 1; color: var(--label-blue); font-size: 13px; line-height: 1.45; }
+.model-option-meta { color: var(--value-blue); font-weight: 600; }
+.model-option[aria-checked="true"]::after {
+  content: '✓'; grid-column: 2; grid-row: 1 / 4; align-self: center;
+  color: var(--value-blue); font-weight: 700; font-size: 20px;
+}
+.model-option:focus-visible { outline-offset: -4px; }
+.studio-only { display: none; }

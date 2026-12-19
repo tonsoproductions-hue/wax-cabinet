@@ -1,12 +1,12 @@
-export const metadata = { title: 'Terms of Use · Vinyl Sleeve' }
+import { SUPPORT_EMAIL, UPDATED } from '../pages'
 
-const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
+export const metadata = { title: 'Terms of Use · Vinyl Sleeve' }
 
 export default function Terms() {
   return (
     <>
       <h1>Terms of Use</h1>
-      <p className="updated">Last updated November 9, 2026</p>
+      <p className="updated">Last updated {UPDATED}</p>
 
       <p>Vinyl Sleeve is run by Tonso Productions (“we”). By using the app or website you agree to these terms. If you don’t agree, please don’t use it.</p>
 
@@ -24,16 +24,11 @@ export default function Terms() {
       </ul>
 
       <h2>Acceptable use</h2>
-      <p>Please don’t:</p>
-      <ul>
-        <li>abuse, attack or overload the service;</li>
-        <li>scrape or bulk-copy data from it;</li>
-        <li>try to get around the daily lookup limit or other protections;</li>
-        <li>upload anything unlawful, or anything you don’t have the right to share.</li>
-      </ul>
+      <p>Use Vinyl Sleeve for cataloguing records. Don’t abuse or overload the service, scrape it, get around the daily lookup limit or upload anything you don’t have the right to share. The <a href="/acceptable-use/">Acceptable Use Policy</a> is part of these terms and has the details.</p>
 
       <h2>AI and Discogs information</h2>
       <p>Album identifications, pressings, tracklists and price estimates come from AI and from Discogs. They are provided as-is and may be wrong. They are not appraisals, so please double-check before you buy, sell or insure anything.</p>
+      <p>You can choose which Claude model identifies your records in Settings → <em>Scan Model</em>. Every mode counts toward the same daily lookup limit, and we may change the models offered or turn a mode off at any time. <a href="/ai/">How We Use AI</a> explains what’s sent and why.</p>
 
       <h2>Trademarks</h2>
       <p>Discogs and Anthropic’s Claude are marks of their respective owners. Vinyl Sleeve is not affiliated with or endorsed by Apple or Discogs.</p>
@@ -55,7 +50,7 @@ export default function Terms() {
       <p>We may update these terms. The date at the top shows the latest version, and continuing to use Vinyl Sleeve means you accept the changes.</p>
 
       <h2>Contact</h2>
-      <p>Questions: {SUPPORT_EMAIL ? <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> : 'see the Support page'}. See also our <a href="/privacy/">Privacy Policy</a>.</p>
+      <p>Questions: {SUPPORT_EMAIL ? <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> : 'see the Support page'}. See also our <a href="/privacy/">Privacy Policy</a> and <a href="/cookies/">Cookies and Device Storage</a>.</p>
     </>
   )
 }

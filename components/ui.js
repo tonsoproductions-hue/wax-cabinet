@@ -64,7 +64,8 @@ const TAB_ICONS = {
 
 export function TabBar({ tabs, active, onChange }) {
   return (
-    <nav className="tab-bar">
+    <nav className="tab-bar" aria-label="Collection">
+      <span className="vs-brand studio-only">Vinyl Sleeve</span>
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <defs>
           <linearGradient id="tab-on" x1="0" y1="0" x2="0" y2="1">
@@ -80,8 +81,8 @@ export function TabBar({ tabs, active, onChange }) {
         </defs>
       </svg>
       {tabs.map(t => (
-        <button key={t.id} className={`tab-item${active === t.id ? ' active' : ''}`} onClick={() => onChange(t.id)}>
-          <svg viewBox="0 0 30 30" fill={`url(#${active === t.id ? 'tab-on' : 'tab-off'})`}>{TAB_ICONS[t.icon ?? t.id]}</svg>
+        <button key={t.id} aria-current={active === t.id ? 'page' : undefined} className={`tab-item${active === t.id ? ' active' : ''}`} onClick={() => onChange(t.id)}>
+          <svg aria-hidden="true" viewBox="0 0 30 30" fill={`url(#${active === t.id ? 'tab-on' : 'tab-off'})`}>{TAB_ICONS[t.icon ?? t.id]}</svg>
           {t.label}
         </button>
       ))}

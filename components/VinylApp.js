@@ -8,6 +8,7 @@ import ImportScreen from '@/components/ImportScreen'
 import AlbumList from '@/components/AlbumList'
 import AlbumDetail from '@/components/AlbumDetail'
 import Nano, { NANO_COLORS } from '@/components/Nano'
+import Gallery from '@/components/Gallery'
 import Deck from '@/components/Deck'
 import SettingsScreen from '@/components/SettingsScreen'
 import { initNative } from '@/lib/native'
@@ -15,7 +16,7 @@ import { useTheme } from '@/lib/use-theme'
 
 // The third tab ('coverflow') is the theme's browse screen: its label, icon
 // and component come from the active theme (lib/themes.js).
-const BROWSERS = { nano: Nano, deck: Deck }
+const BROWSERS = { nano: Nano, deck: Deck, gallery: Gallery }
 
 const noSubscribe = () => () => {}
 
@@ -43,6 +44,7 @@ function Welcome({ onSignIn, onDemo }) {
   return (
     <div className="scroll pinstripes">
       <div className="empty">
+        <span className="studio-emblem" aria-hidden="true" />
         <strong>Welcome to Vinyl Sleeve</strong>
         <small>Photograph a record cover and Vinyl Sleeve identifies it, finds the pressing on Discogs and files it in your crate.</small>
       </div>
@@ -58,6 +60,7 @@ function SignInPrompt({ onSignIn }) {
   return (
     <div className="scroll pinstripes">
       <div className="empty">
+        <span className="studio-emblem" aria-hidden="true" />
         <strong>Sign In to Add Records</strong>
         <small>Anyone can browse and shuffle this collection. Only its owner can add or remove records.</small>
       </div>

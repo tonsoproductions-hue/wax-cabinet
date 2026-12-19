@@ -77,21 +77,24 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
         <div className="search-bar">
           <div className="search-field">
             <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="5.5" cy="5.5" r="4.2" fill="none" stroke="#8a8a8a" strokeWidth="1.8" /><path d="M8.6 8.6L13 13" stroke="#8a8a8a" strokeWidth="2" strokeLinecap="round" /></svg>
-            <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search" />
+            <input type="search" aria-label="Search records" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search" />
           </div>
         </div>
         {genres.length > 2 && (
           <div className="scope-bar">
-            {genres.map(g => <button key={g} className={g === scope ? 'on' : ''} onClick={() => setGenre(g)}>{g}</button>)}
+            {genres.map(g => <button key={g} aria-pressed={g === scope} className={g === scope ? 'on' : ''} onClick={() => setGenre(g)}>{g}</button>)}
           </div>
         )}
 
-        {!wishes && visible.length > 1 && !editing && (
-          <button className="shuffle-row" onClick={() => onShuffle(visible)}>
-            Shuffle{scope === FAVORITES ? ' Favorites' : scope !== 'All' ? ` ${scope}` : q ? ' Results' : ''}
-            <ShuffleIcon color="#385487" />
-          </button>
-        )}
+        <div className="list-tools">
+          <span className="studio-only">{visible.length} {visible.length === 1 ? 'record' : 'records'}</span>
+          {!wishes && visible.length > 1 && !editing && (
+            <button className="shuffle-row" onClick={() => onShuffle(visible)}>
+              Shuffle{scope === FAVORITES ? ' Favorites' : scope !== 'All' ? ` ${scope}` : q ? ' Results' : ''}
+              <ShuffleIcon color="#385487" />
+            </button>
+          )}
+        </div>
 
         {sections.map(s => (
           <section key={s.letter}>
@@ -108,6 +111,7 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
                     <strong>{!wishes && a.favorite && <span className="fav-star" aria-label="Favorite">★</span>}{a.title || 'Untitled'}</strong>
                     <small>{[a.artist, a.year].filter(Boolean).join(' — ')}</small>
                   </span>
+                  {!editing && <span className="studio-only album-meta">{a.genre}</span>}
                   {!editing && <Chevron />}
                 </button>
                 {editing && armed === a.id && (
@@ -127,7 +131,7 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
         </div>
       </div>
       {showIndex && (
-        <div className="section-index">
+        <div className="section-index" role="group" aria-label="Jump to artist">
           {sections.map(s => <button key={s.letter} onClick={() => jumpTo(s.letter)}>{s.letter}</button>)}
         </div>
       )}

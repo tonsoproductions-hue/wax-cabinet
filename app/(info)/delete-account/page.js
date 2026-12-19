@@ -1,6 +1,6 @@
-export const metadata = { title: 'Delete Your Account · Vinyl Sleeve' }
+import { SUPPORT_EMAIL } from '../pages'
 
-const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
+export const metadata = { title: 'Delete Your Account · Vinyl Sleeve' }
 
 export default function DeleteAccount() {
   return (
@@ -40,11 +40,10 @@ export default function DeleteAccount() {
 
       <h2>What isn’t affected</h2>
       <ul>
+        <li>Settings saved on your device, such as your look and Scan Model. Sign out or clear the site’s data to remove them (see <a href="/cookies/">Cookies and Device Storage</a>).</li>
         <li>A CSV spreadsheet you exported earlier. It’s a file on your device, so it’s yours to keep or delete.</li>
         <li>Links or screenshots of your collection that other people already saved.</li>
       </ul>
-
-      <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/support/">Support</a></p>
     </>
   )
 }
