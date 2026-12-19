@@ -1,6 +1,6 @@
 import { UPDATED } from '../pages'
 
-export const metadata = { title: 'Cookies and Device Storage · Vinyl Sleeve' }
+export const metadata = { title: 'Cookies and Device Storage · Vinyl Cabinet' }
 
 export default function Cookies() {
   return (
@@ -11,7 +11,7 @@ export default function Cookies() {
       <p className="callout"><strong>Short version:</strong> no advertising cookies, no analytics, no tracking. We save only what the app needs to work and to remember your choices, and it stays on your device.</p>
 
       <h2>What we save on your device</h2>
-      <p>Vinyl Sleeve uses your browser’s local storage (or the iPhone app’s own storage) rather than tracking cookies. Here is everything it saves:</p>
+      <p>Vinyl Cabinet uses your browser’s local storage (or the iPhone app’s own storage) rather than tracking cookies. Here is everything it saves:</p>
       <table>
         <thead>
           <tr><th>What</th><th>Why</th><th>Sent to us?</th></tr>
@@ -41,7 +41,7 @@ export default function Cookies() {
       </table>
 
       <h2>Cookies from others</h2>
-      <p>We don’t embed ads, social buttons or analytics, so no other company sets cookies through Vinyl Sleeve. Cover images load from Discogs and from our storage provider, and those requests may include your IP address, as any web request does.</p>
+      <p>We don’t embed ads, social buttons or analytics, so no other company sets cookies through Vinyl Cabinet. Cover images load from Discogs and from our storage provider, and those requests may include your IP address, as any web request does.</p>
 
       <h2>Clearing it</h2>
       <p>Sign out in Settings to remove your session. To remove everything, clear this site’s data in your browser settings, or delete the iPhone app. Your collection is stored with your account, so it’s still there when you sign back in.</p>

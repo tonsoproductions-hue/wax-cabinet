@@ -1,7 +1,7 @@
 import { SCAN_MODES } from '@/lib/models'
 import { SUPPORT_EMAIL, UPDATED } from '../pages'
 
-export const metadata = { title: 'How We Use AI · Vinyl Sleeve' }
+export const metadata = { title: 'How We Use AI · Vinyl Cabinet' }
 
 export default function AI() {
   return (
@@ -20,8 +20,8 @@ export default function AI() {
       </nav>
 
       <h2 id="what">What the AI does</h2>
-      <p>When you photograph a record cover or type a name or description, Vinyl Sleeve asks Anthropic’s Claude which album it is. Claude returns the artist, title, original year, genre, label and how confident it is. We then look up that album on Discogs for pressings, tracklists and price suggestions.</p>
-      <p>That’s the only thing AI does in Vinyl Sleeve. It doesn’t write reviews, recommend records, read your collection or make decisions about your account.</p>
+      <p>When you photograph a record cover or type a name or description, Vinyl Cabinet asks Anthropic’s Claude which album it is. Claude returns the artist, title, original year, genre, label and how confident it is. We then look up that album on Discogs for pressings, tracklists and price suggestions.</p>
+      <p>That’s the only thing AI does in Vinyl Cabinet. It doesn’t write reviews, recommend records, read your collection or make decisions about your account.</p>
 
       <h2 id="models">Choosing a model</h2>
       <p>In the app, go to Settings → <em>Scan Model</em> to choose which model reads your covers. The choice is saved on your device and applies to every scan and typed search from then on.</p>

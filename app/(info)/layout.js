@@ -9,7 +9,7 @@ export default function InfoLayout({ children }) {
   return (
     <div className="info-page">
       <header className="info-header">
-        <Link href="/" className="info-home">Vinyl Sleeve</Link>
+        <Link href="/" className="info-home">Vinyl Cabinet</Link>
         <Link href="/app" className="info-open">Open the App</Link>
       </header>
       <article>{children}</article>

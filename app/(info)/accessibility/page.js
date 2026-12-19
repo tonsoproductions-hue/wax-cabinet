@@ -1,6 +1,6 @@
 import { SUPPORT_EMAIL, UPDATED } from '../pages'
 
-export const metadata = { title: 'Accessibility · Vinyl Sleeve' }
+export const metadata = { title: 'Accessibility · Vinyl Cabinet' }
 
 export default function Accessibility() {
   return (
@@ -8,7 +8,7 @@ export default function Accessibility() {
       <h1>Accessibility</h1>
       <p className="updated">Last updated {UPDATED}</p>
 
-      <p>We want everyone who loves records to be able to use Vinyl Sleeve. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA in the default look, and we treat accessibility problems as bugs.</p>
+      <p>We want everyone who loves records to be able to use Vinyl Cabinet. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA in the default look, and we treat accessibility problems as bugs.</p>
 
       <h2>How it’s built</h2>
       <ul>

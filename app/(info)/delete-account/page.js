@@ -1,6 +1,6 @@
 import { SUPPORT_EMAIL } from '../pages'
 
-export const metadata = { title: 'Delete Your Account · Vinyl Sleeve' }
+export const metadata = { title: 'Delete Your Account · Vinyl Cabinet' }
 
 export default function DeleteAccount() {
   return (
@@ -10,7 +10,7 @@ export default function DeleteAccount() {
 
       <h2>Delete your account in the app</h2>
       <ol>
-        <li>Open Vinyl Sleeve and tap the Settings gear (top left).</li>
+        <li>Open Vinyl Cabinet and tap the Settings gear (top left).</li>
         <li>Scroll to the bottom and tap <em>Delete Account</em>.</li>
         <li>Confirm when asked.</li>
       </ol>

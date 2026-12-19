@@ -45,8 +45,8 @@ function Welcome({ onSignIn, onDemo }) {
     <div className="scroll pinstripes">
       <div className="empty">
         <span className="studio-emblem" aria-hidden="true" />
-        <strong>Welcome to Vinyl Sleeve</strong>
-        <small>Photograph a record cover and Vinyl Sleeve identifies it, finds the pressing on Discogs and files it in your crate.</small>
+        <strong>Welcome to Vinyl Cabinet</strong>
+        <small>Photograph a record cover and Vinyl Cabinet identifies it, finds the pressing on Discogs and files it in your crate.</small>
       </div>
       <button className="big-btn" onClick={onSignIn}>Sign In or Create Account</button>
       <div className="button-row" style={{ marginTop: 12 }}>
@@ -171,7 +171,7 @@ export default function VinylApp() {
       })
       .catch(async err => {
         console.error('Loading collection failed:', err)
-        const choice = await ask('Cannot Connect', 'Vinyl Sleeve couldn’t reach its database. You can browse a demo crate from Discogs instead.', ['OK', 'Show Demo'])
+        const choice = await ask('Cannot Connect', 'Vinyl Cabinet couldn’t reach its database. You can browse a demo crate from Discogs instead.', ['OK', 'Show Demo'])
         if (choice === 'Show Demo') showDemo()
       })
     return () => { cancelled = true }

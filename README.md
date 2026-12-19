@@ -1,4 +1,4 @@
-# Vinyl Sleeve
+# Vinyl Cabinet
 
 A vinyl collection app with three looks. Studio opens by default with a
 sleeve gallery and light and dark modes. Classic iPod and Wood Hi-Fi are

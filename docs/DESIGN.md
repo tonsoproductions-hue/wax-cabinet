@@ -1,6 +1,6 @@
 # Studio
 
-Vinyl Sleeve borrows the typography and materials of a jazz record jacket. Warm paper, crisp black type and a single persimmon label frame the artwork. The website, documents and default app share this identity. Classic iPod and Wood Hi-Fi keep their own materials and controls.
+Vinyl Cabinet borrows the typography and materials of a jazz record jacket. Warm paper, crisp black type and a single persimmon label frame the artwork. The website, documents and default app share this identity. Classic iPod and Wood Hi-Fi keep their own materials and controls.
 
 ## Palette
 

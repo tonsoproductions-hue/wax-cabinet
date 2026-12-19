@@ -11,18 +11,18 @@ import "./design/documents.css";
 // The public home page (components/Landing.js).
 import "./landing.css";
 
-const TITLE = "Vinyl Sleeve · Snap a record cover, build your collection";
-const DESCRIPTION = "Photograph any record cover and Vinyl Sleeve names it, finds the exact pressing on Discogs and files it in your collection. Free, no barcode needed, works on any phone or computer.";
+const TITLE = "Vinyl Cabinet · Snap a record cover, build your collection";
+const DESCRIPTION = "Photograph any record cover and Vinyl Cabinet names it, finds the exact pressing on Discogs and files it in your collection. Free, no barcode needed, works on any phone or computer.";
 
 export const metadata: Metadata = {
   // Share links and search results need absolute addresses for the icon.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, siteName: "Vinyl Sleeve", type: "website", images: ["/icon-512.png"] },
+  openGraph: { title: TITLE, description: DESCRIPTION, siteName: "Vinyl Cabinet", type: "website", images: ["/icon-512.png"] },
   twitter: { card: "summary", title: TITLE, description: DESCRIPTION, images: ["/icon-512.png"] },
   // Added to the home screen, it opens full screen with a dark status bar.
-  appleWebApp: { capable: true, title: "Vinyl Sleeve", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Vinyl Cabinet", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

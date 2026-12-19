@@ -1,6 +1,6 @@
 import { SUPPORT_EMAIL } from '../pages'
 
-export const metadata = { title: 'FAQ · Vinyl Sleeve' }
+export const metadata = { title: 'FAQ · Vinyl Cabinet' }
 
 // Questions grouped by topic. Answers are plain JSX so they can link to the
 // other document pages.
@@ -11,7 +11,7 @@ const SECTIONS = [
     items: [
       ['Is it free?', <>Yes. There are no ads and no in-app purchases. Each account gets 40 lookups a day, which is plenty for an afternoon of filing records.</>],
       ['Do I need an account?', <>Not to look around: the <a href="/app?demo">demo</a> and shared collections open without one. To build your own collection, sign in with your email. We send a link and a 6-digit code, so there’s no password to remember.</>],
-      ['Is there an app?', <>Vinyl Sleeve runs in the browser on iPhone, Android and computers. Add it to your home screen and it opens full screen like an app. A native iPhone app is on the way.</>],
+      ['Is there an app?', <>Vinyl Cabinet runs in the browser on iPhone, Android and computers. Add it to your home screen and it opens full screen like an app. A native iPhone app is on the way.</>],
     ],
   },
   {

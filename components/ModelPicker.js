@@ -5,7 +5,7 @@
 import { useSyncExternalStore } from 'react'
 import { SCAN_MODES, DEFAULT_SCAN_MODE, SCAN_MODE_STORAGE_KEY, getScanMode } from '@/lib/models'
 
-const CHANGE_EVENT = 'vinyl-sleeve-scan-mode-change'
+const CHANGE_EVENT = 'vinyl-cabinet-scan-mode-change'
 
 function subscribe(onChange) {
   window.addEventListener(CHANGE_EVENT, onChange)

@@ -12,7 +12,7 @@ const FAQ = [
   ['Is it free?', 'Yes. Each account gets 40 lookups a day. You can try the demo without signing in.'],
   ['How does it recognize a record?', 'Claude reads the cover photo or your description. Discogs supplies the pressings, tracklists and prices. You choose the release that matches your copy.'],
   ['What if my record has no barcode?', 'The app reads the artwork itself. You can also type the name or a description, or search Discogs directly.'],
-  ['Do I need to install anything?', 'Vinyl Sleeve runs in your browser on phones and computers. Add it to your phone’s home screen for a full-screen view.'],
+  ['Do I need to install anything?', 'Vinyl Cabinet runs in your browser on phones and computers. Add it to your phone’s home screen for a full-screen view.'],
   ['Who can see my collection?', 'Anyone with your share link can browse while Public Collection is on. Turn it off in Settings to keep your collection private. You can also export a spreadsheet of your records.'],
 ]
 
@@ -21,7 +21,7 @@ function Arrow() {
 }
 
 function Brand() {
-  return <span className="vs-brand">Vinyl Sleeve</span>
+  return <span className="vs-brand">Vinyl Cabinet</span>
 }
 
 function Sleeve() {
@@ -128,7 +128,7 @@ export default function Landing() {
           {INFO_PAGES.map(p => <a href={p.href} key={p.href}>{p.title}</a>)}
           <a href="/legal/">All pages</a>
         </nav>
-        <p>Vinyl Sleeve by Tonso Productions. Covers read by Claude. Pressings from Discogs. Vinyl Sleeve is independent of Discogs, Anthropic and Apple.</p>
+        <p>Vinyl Cabinet by Tonso Productions. Covers read by Claude. Pressings from Discogs. Vinyl Cabinet is independent of Discogs, Anthropic and Apple.</p>
       </footer>
     </div>
   )

@@ -65,7 +65,7 @@ const TAB_ICONS = {
 export function TabBar({ tabs, active, onChange }) {
   return (
     <nav className="tab-bar" aria-label="Collection">
-      <span className="vs-brand studio-only">Vinyl Sleeve</span>
+      <span className="vs-brand studio-only">Vinyl Cabinet</span>
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <defs>
           <linearGradient id="tab-on" x1="0" y1="0" x2="0" y2="1">

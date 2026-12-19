@@ -1,12 +1,12 @@
 import { INFO_PAGES, SUPPORT_EMAIL } from '../pages'
 
-export const metadata = { title: 'Help and Legal · Vinyl Sleeve' }
+export const metadata = { title: 'Help and Legal · Vinyl Cabinet' }
 
 export default function Legal() {
   return (
     <>
       <h1>Help and Legal</h1>
-      <p>Everything we publish about how Vinyl Sleeve works, what it does with your data and the rules for using it.</p>
+      <p>Everything we publish about how Vinyl Cabinet works, what it does with your data and the rules for using it.</p>
 
       <ul className="toc">
         {INFO_PAGES.map(p => (
@@ -17,8 +17,8 @@ export default function Legal() {
         ))}
       </ul>
 
-      <h2>Who runs Vinyl Sleeve</h2>
-      <p>Vinyl Sleeve is made by Tonso Productions. It’s free, it has no ads and it doesn’t track you.</p>
+      <h2>Who runs Vinyl Cabinet</h2>
+      <p>Vinyl Cabinet is made by Tonso Productions. It’s free, it has no ads and it doesn’t track you.</p>
       {/* TODO(owner): add a registered business name and address if you have one. */}
 
       <h2>Contact</h2>

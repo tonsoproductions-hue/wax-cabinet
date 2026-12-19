@@ -6,7 +6,7 @@ export const INFO_PAGES = [
   { href: '/ai/', title: 'How We Use AI', blurb: 'Which Claude models read your covers, what they see and how to choose one.' },
   { href: '/privacy/', title: 'Privacy Policy', blurb: 'What we collect, why, where it’s stored and your rights.' },
   { href: '/terms/', title: 'Terms of Use', blurb: 'The agreement for using the app and website.' },
-  { href: '/acceptable-use/', title: 'Acceptable Use', blurb: 'What you can and can’t do with Vinyl Sleeve.' },
+  { href: '/acceptable-use/', title: 'Acceptable Use', blurb: 'What you can and can’t do with Vinyl Cabinet.' },
   { href: '/cookies/', title: 'Cookies and Device Storage', blurb: 'What we save in your browser or on your phone, and why.' },
   { href: '/accessibility/', title: 'Accessibility', blurb: 'Our goals, what works today and known limits.' },
   { href: '/delete-account/', title: 'Delete Your Account', blurb: 'How to remove your account and everything in it.' },
