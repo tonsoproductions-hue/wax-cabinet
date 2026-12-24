@@ -32,6 +32,9 @@ npm run dev                  # http://localhost:3000  (add ?demo for a sample cr
 |---|---|
 | `components/VinylApp.js` | the app shell: tabs, auth state, data loading (`app/app/page.js` on the website, `app/page.js` in the iOS build) |
 | `components/Landing.js`, `lib/landing.js`, `app/landing.css` | the website's home page at `/`; the app itself is `components/VinylApp.js`, at `/app` |
+| `components/Onboarding.js` | welcome, first-record prompt, loading placeholder and the demo's banner |
+| `lib/images.js` | resizes and rotates cover photos on the device; `uploadCover` in `lib/supabase.js` sends them straight to storage |
+| `lib/demo-albums.json` | the demo crate; rebuild with `node --env-file=.env.local scripts/build-demo.mjs` |
 | `components/` | Albums list, Now Playing, Import, Settings, Gallery, nano, turntable and jukebox |
 | `app/api/*/route.server.js` | server routes (left out of the iOS build) |
 | `lib/themes.js`, `app/themes/` | swappable looks (Studio, Classic iPod, Wood Hi-Fi, Silver Receiver, Diner Jukebox, Liner Notes, Scrapbook, Petal Diary); Settings → Appearance |

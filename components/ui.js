@@ -108,10 +108,12 @@ export function Spinner({ light }) {
   )
 }
 
-export function CoverArt({ album }) {
+// Covers load as they come near the screen, so a big crate opens quickly.
+// eager: the one cover a screen is about.
+export function CoverArt({ album, eager }) {
   return album?.image_url
     // eslint-disable-next-line @next/next/no-img-element
-    ? <img src={album.image_url} alt="" draggable={false} />
+    ? <img loading={eager ? 'eager' : 'lazy'} decoding="async" src={album.image_url} alt="" draggable={false} />
     : <div className="art-ph" />
 }
 

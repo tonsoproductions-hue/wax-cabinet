@@ -37,6 +37,11 @@ export default function Cookies() {
             <td>Remembers the AI model you chose in Settings → Scan Model</td>
             <td>The mode’s name is sent with each scan so we know which model to use</td>
           </tr>
+          <tr>
+            <td>A copy of your records</td>
+            <td>Opens your crate straight away while the latest version loads. Removed when you sign out</td>
+            <td>No</td>
+          </tr>
         </tbody>
       </table>
 

@@ -1,5 +1,7 @@
 import { supabaseForRequest, signInRequired } from '@/lib/supabase-server'
 
+// The app now uploads straight to storage (uploadCover in lib/supabase.js).
+// Installed copies of the iPhone app from before that still use this route.
 export async function POST(request) {
   const { supabase, user } = await supabaseForRequest(request)
   if (!user) return signInRequired()

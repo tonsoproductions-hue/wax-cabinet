@@ -14,7 +14,7 @@ done; the steps below are the accounts, dashboards and builds that need you.
                  Vercel API routes  (app/api/*/route.server.js)
                  ├─ /api/claude    cover → album, cheapest model first, daily cap
                  ├─ /api/discogs   pressings + tracklists, cached at the CDN
-                 ├─ /api/upload    cover photo → your folder in storage
+                 ├─ /api/upload    cover photos from older installed apps (new ones go straight to storage)
                  ├─ /api/account   DELETE: removes account, records, photos
                  └─ /api/health    uptime check + daily cron (keeps DB awake)
                                │
@@ -254,6 +254,7 @@ says so if the model stands by one of them. Prices for cost logging live in
    label and icon, picker colours).
 2. Add `app/themes/<id>.css` with every rule under `[data-theme="<id>"]`
    (copy `wood.css` as a starting point) and import it in `app/layout.tsx`.
+   Add its id to a group in `THEME_GROUPS`.
 3. Optional: give it its own browse screen. Write a component that takes the
    same props as `components/Nano.js` and `components/Deck.js`, register it in
    `BROWSERS` in `components/VinylApp.js`, and name it in the theme's `browse.screen`.

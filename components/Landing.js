@@ -30,7 +30,7 @@ function Sleeve() {
     <div className="lp-sleeve" aria-hidden="true">
       <div className="lp-record"><i>A</i></div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/after-hours.webp" alt="" width="1254" height="1254" fetchPriority="high" />
+      <img src="/after-hours.webp" alt="" width="900" height="900" fetchPriority="high" />
       <div className="lp-match">
         <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 11V6a3 3 0 0 1 3-3h5m10 0h5a3 3 0 0 1 3 3v5m0 10v5a3 3 0 0 1-3 3h-5m-10 0H6a3 3 0 0 1-3-3v-5" />

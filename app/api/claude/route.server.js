@@ -1,5 +1,6 @@
+import { after } from 'next/server'
 import { identifyCover, identifyFromText, modelsForScan } from '@/lib/vision'
-import { supabaseForRequest, signInRequired } from '@/lib/supabase-server'
+import { callerFrom, signInRequired } from '@/lib/supabase-server'
 
 // Each scan costs a fraction of a cent (Haiku 5.5 ~$0.0001, Sonnet ~$0.003), but
 // cap scans per user per day so one account can't run up the bill.
@@ -13,10 +14,24 @@ export const maxDuration = 60
 export async function POST(request) {
   // Each call costs money, so only signed-in users can identify records.
   // Send either a cover photo ({ base64, mediaType }) or typed keywords ({ text }).
-  const { supabase, user } = await supabaseForRequest(request)
+  const caller = callerFrom(request)
+  if (!caller) return signInRequired()
+  const { supabase } = caller
+
+  // Check who's asking, count their lookups and receive the photo all at once;
+  // the person is watching a spinner. Row-level security limits the count to
+  // the caller's own rows.
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+  const [user, { count, error: countError }, body] = await Promise.all([
+    caller.user,
+    supabase
+      .from('identify_events')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', since),
+    request.json(),
+  ])
   if (!user) return signInRequired()
 
-  const body = await request.json()
   const { base64, mediaType, retry } = body
   const text = typeof body.text === 'string' ? body.text.trim().slice(0, 300) : ''
   const hint = typeof body.hint === 'string' ? body.hint.trim().slice(0, 300) : undefined
@@ -30,12 +45,6 @@ export async function POST(request) {
     return Response.json({ error: 'That photo is too large' }, { status: 413 })
   }
 
-  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
-  const { count, error: countError } = await supabase
-    .from('identify_events')
-    .select('id', { count: 'exact', head: true })
-    .eq('user_id', user.id)
-    .gte('created_at', since)
   if (countError) console.error('Usage check failed:', countError.message)
   else if (count >= DAILY_LIMIT) {
     return Response.json(
@@ -59,15 +68,18 @@ export async function POST(request) {
     return Response.json({ error: text ? 'Could not look that up' : 'Could not identify the cover' }, { status: 502 })
   }
 
-  // One row per scan, with what it actually cost across any escalations.
+  // One row per scan, with what it actually cost across any escalations,
+  // written after the answer is on its way.
   const costUsd = result.attempts.reduce((sum, a) => sum + (a.costUsd ?? 0), 0)
-  const { error: logError } = await supabase.from('identify_events').insert({
-    user_id: user.id,
-    model: result.model,
-    cost_usd: costUsd,
-    attempts: result.attempts,
+  after(async () => {
+    const { error: logError } = await supabase.from('identify_events').insert({
+      user_id: user.id,
+      model: result.model,
+      cost_usd: costUsd,
+      attempts: result.attempts,
+    })
+    if (logError) console.error('Usage log failed:', logError.message)
   })
-  if (logError) console.error('Usage log failed:', logError.message)
 
   if (!result.album) return Response.json({ album: null })
   const { confidence, ...album } = result.album

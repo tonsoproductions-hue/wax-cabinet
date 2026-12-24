@@ -1,8 +1,9 @@
 'use client'
 import { useState, useEffect, useEffectEvent, useCallback, useMemo, useRef, useSyncExternalStore } from 'react'
-import { supabase, ownCoverPath, authHeaders, apiUrl } from '@/lib/supabase'
+import { supabase, ownCoverPath, uploadCover } from '@/lib/supabase'
 import { rotateImage } from '@/lib/images'
-import { sortAlbums, loadDemoAlbums, loadCollection, pickRandom } from '@/lib/albums'
+import { sortAlbums, loadCollection, pickRandom, savedCrate, saveCrate, forgetCrate } from '@/lib/albums'
+import demoAlbums from '@/lib/demo-albums.json'
 import { NavBar, TabBar, AlertView, ShuffleIcon, GearIcon } from '@/components/ui'
 import ImportScreen from '@/components/ImportScreen'
 import AlbumList from '@/components/AlbumList'
@@ -12,12 +13,15 @@ import Gallery from '@/components/Gallery'
 import Jukebox from '@/components/Jukebox'
 import Deck from '@/components/Deck'
 import SettingsScreen from '@/components/SettingsScreen'
+import { Welcome, FirstRecord, LoadFailed, LoadingCrate, CrateBanner } from '@/components/Onboarding'
 import { initNative } from '@/lib/native'
 import { useTheme } from '@/lib/use-theme'
 
 // The third tab ('coverflow') is the theme's browse screen: its label, icon
 // and component come from the active theme (lib/themes.js).
 const BROWSERS = { nano: Nano, deck: Deck, gallery: Gallery, jukebox: Jukebox }
+
+const NO_RECORDS = []
 
 const noSubscribe = () => () => {}
 
@@ -41,40 +45,11 @@ function requestMotionAccess() {
   if (typeof DM?.requestPermission === 'function') DM.requestPermission().catch(() => {})
 }
 
-function Welcome({ onSignIn, onDemo }) {
-  return (
-    <div className="scroll pinstripes">
-      <div className="empty">
-        <span className="studio-emblem" aria-hidden="true" />
-        <strong>Welcome to Vinyl Cabinet</strong>
-        <small>Photograph a record cover and Vinyl Cabinet identifies it, finds the pressing on Discogs and files it in your crate.</small>
-      </div>
-      <button className="big-btn" onClick={onSignIn}>Sign In or Create Account</button>
-      <div className="button-row" style={{ marginTop: 12 }}>
-        <button className="gloss-btn" onClick={onDemo}>Browse a Demo Crate</button>
-      </div>
-    </div>
-  )
-}
-
-function SignInPrompt({ onSignIn }) {
-  return (
-    <div className="scroll pinstripes">
-      <div className="empty">
-        <span className="studio-emblem" aria-hidden="true" />
-        <strong>Sign In to Add Records</strong>
-        <small>Anyone can browse and shuffle this collection. Only its owner can add or remove records.</small>
-      </div>
-      <button className="big-btn" onClick={onSignIn}>Sign In</button>
-    </div>
-  )
-}
-
 // The app itself, in its device frame: /app on the website (app/app/page.js),
 // and the whole of the iOS build (app/page.js).
 export default function VinylApp() {
   // URL options: ?c=<owner id> opens a shared collection, &g=<genre> pre-filters it,
-  // ?demo fills the crate from Discogs, ?signin opens Sign In (the home page's buttons). Read after hydration (server snapshot is empty).
+  // ?demo shows the sample crate, ?signin opens Sign In (the home page's buttons). Read after hydration (server snapshot is empty).
   const search = useSyncExternalStore(noSubscribe, () => window.location.search, () => '')
   const params = useMemo(() => new URLSearchParams(search), [search])
   const sharedOwner = params.get('c')
@@ -83,15 +58,24 @@ export default function VinylApp() {
 
   const [user, setUser] = useState(null)
   const [authReady, setAuthReady] = useState(false)
-  const [loaded, setLoaded] = useState(false)
-  const [demoCrate, setDemoCrate] = useState(false)
+  // Opening or leaving the demo overrides ?demo in the address.
+  const [demoChoice, setDemoChoice] = useState(null)
+  // Whose records `collection` holds, so one crate never shows under another's name.
+  const [loadedCrate, setLoadedCrate] = useState(null)
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  // Counts changes to records, so a load that started before one isn't used.
+  const edits = useRef(0)
+  const [justAdded, setJustAdded] = useState(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [settingsView, setSettingsView] = useState('main')
+  // Sign In opened from outside Settings: Back returns there, not to Settings.
+  const [signInOnly, setSignInOnly] = useState(false)
   const [collection, setCollection] = useState([])
   const [tab, setTab] = useState('albums')
   const [detail, setDetail] = useState(null)
   const [editing, setEditing] = useState(false)
-  // Your Wish List opens from a row on the Import tab, like an iPod menu.
+  // Your Wish List opens from a row on the Add tab, like an iPod menu.
   const [wishOpen, setWishOpen] = useState(false)
   const [flowIndex, setFlowIndex] = useState(0)
   const [nanoColor, setNanoColor] = useState(() => typeof window === 'undefined' ? 'silver' : savedNanoColor())
@@ -99,27 +83,29 @@ export default function VinylApp() {
   const theme = useTheme()
   const Browser = BROWSERS[theme.browse.screen]
   const browseTab = { id: 'coverflow', label: theme.browse.label, icon: theme.browse.icon }
-  // Share links can't add records, so their Wish List takes Import's place.
+  // Share links can't add records, so their Wish List takes Add's place.
   const tabs = [
-    sharedOwner && sharedOwner !== user?.id ? { id: 'wishlist', label: 'Wish List' } : { id: 'import', label: 'Import' },
+    sharedOwner && sharedOwner !== user?.id ? { id: 'wishlist', label: 'Wish List' } : { id: 'import', label: 'Add' },
     { id: 'albums', label: 'Albums' },
     browseTab,
   ]
   const [shufflePool, setShufflePool] = useState(null)
   const recentPicks = useRef([])
 
-  // Wish-list records share the table with owned ones (wanted = true).
-  const albums = useMemo(() => sortAlbums(collection.filter(r => !r.wanted)), [collection])
-  const wishList = useMemo(() => sortAlbums(collection.filter(r => r.wanted)), [collection])
   const viewingShared = !!sharedOwner && sharedOwner !== user?.id
-  const inDemo = demo || demoCrate
+  const inDemo = demoChoice ?? demo
   const canEdit = !!user && !inDemo && !viewingShared
   // Demo records live only in this browser, so they can be removed without signing in.
   const canManage = canEdit || inDemo
   // Whose records are on screen: a shared link's owner, you, or the website's featured crate.
   const viewedOwner = sharedOwner ?? user?.id ?? FEATURED_OWNER
-  const shareOwnerId = sharedOwner ?? user?.id ?? FEATURED_OWNER
-  const showWelcome = authReady && loaded && !viewedOwner && !inDemo
+  const crateId = inDemo ? 'demo' : viewedOwner ?? 'none'
+  const loaded = loadedCrate === crateId
+  const records = loaded ? collection : NO_RECORDS
+  // Wish-list records share the table with owned ones (wanted = true).
+  const albums = useMemo(() => sortAlbums(records.filter(r => !r.wanted)), [records])
+  const wishList = useMemo(() => sortAlbums(records.filter(r => r.wanted)), [records])
+  const showWelcome = loaded && !viewedOwner && !inDemo
   const flowAt = Math.min(flowIndex, Math.max(0, albums.length - 1))
 
   const ask = useCallback((title, message, buttons = ['OK']) =>
@@ -130,21 +116,31 @@ export default function VinylApp() {
     setAlert(null)
   }
 
-  const showDemo = useCallback(async () => {
-    const demoAlbums = await loadDemoAlbums()
-    if (demoAlbums.length) {
-      setDemoCrate(true)
-      setCollection(demoAlbums)
-    } else ask('Demo Unavailable', 'Couldn’t reach Discogs.')
-  }, [ask])
+  const showDemo = () => { setDemoChoice(true); setSettingsOpen(false); setTab('albums') }
+
+  // Set by a fresh sign-in, so an empty crate opens on the Add tab.
+  const justSignedIn = useRef(false)
+  const onSignedIn = useEffectEvent(() => {
+    justSignedIn.current = true
+    setDemoChoice(false)
+    setSettingsOpen(false)
+  })
 
   useEffect(() => {
+    // Supabase repeats SIGNED_IN on page load and when the tab regains focus;
+    // only the change from signed out to signed in is a new sign-in.
+    let known = false
+    let signedIn = false
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null)
-      if (session) setDemoCrate(false) // signing in leaves the demo for your own crate
+      if (known && session && !signedIn) onSignedIn()
+      if (event === 'INITIAL_SESSION') known = true
+      if (event === 'SIGNED_OUT') forgetCrate()
+      signedIn = !!session
+      setUser(u => (u?.id === session?.user?.id ? u : session?.user ?? null))
       // The home page's Sign In buttons link here with ?signin.
-      else if (event === 'INITIAL_SESSION' && new URLSearchParams(window.location.search).has('signin')) {
+      if (event === 'INITIAL_SESSION' && !session && new URLSearchParams(window.location.search).has('signin')) {
         setSettingsView('signin')
+        setSignInOnly(true)
         setSettingsOpen(true)
       }
       setAuthReady(true)
@@ -157,26 +153,45 @@ export default function VinylApp() {
   }, [])
 
   // Reload whenever whose collection we're showing changes (sign in, sign out, shared link).
+  const isOwn = !inDemo && !!user && viewedOwner === user.id
   useEffect(() => {
-    if (!authReady || demoCrate) return
+    if (!authReady && !inDemo) return
     let cancelled = false
     async function load() {
-      if (demo) return loadDemoAlbums()
-      return viewedOwner ? loadCollection(supabase, viewedOwner) : []
+      const show = rows => {
+        setCollection(rows)
+        setLoadedCrate(crateId)
+      }
+      if (inDemo) return show(demoAlbums)
+      if (!viewedOwner) return show([])
+      const saved = isOwn && savedCrate(viewedOwner)
+      if (saved) show(saved)
+      setLoadFailed(false)
+      try {
+        let rows, before
+        do {
+          before = edits.current
+          rows = await loadCollection(supabase, viewedOwner)
+          if (cancelled) return
+        } while (edits.current !== before) // changed something meanwhile: these rows are out of date
+        show(rows)
+        if (justSignedIn.current) {
+          justSignedIn.current = false
+          if (isOwn && !rows.length) setTab('import')
+        }
+      } catch (err) {
+        console.error('Loading collection failed:', err)
+        // With a saved copy on screen, leave it there.
+        if (!cancelled && !saved) setLoadFailed(true)
+      }
     }
     load()
-      .then(rows => {
-        if (cancelled) return
-        setCollection(rows)
-        setLoaded(true)
-      })
-      .catch(async err => {
-        console.error('Loading collection failed:', err)
-        const choice = await ask('Cannot Connect', 'Vinyl Cabinet couldn’t reach its database. You can browse a demo crate from Discogs instead.', ['OK', 'Show Demo'])
-        if (choice === 'Show Demo') showDemo()
-      })
     return () => { cancelled = true }
-  }, [ask, showDemo, demo, demoCrate, authReady, viewedOwner])
+  }, [inDemo, authReady, viewedOwner, isOwn, crateId, attempt])
+
+  useEffect(() => {
+    if (isOwn && loadedCrate === user.id) saveCrate(user.id, collection)
+  }, [isOwn, loadedCrate, user, collection])
 
   function switchTab(id) {
     setTab(id)
@@ -189,11 +204,13 @@ export default function VinylApp() {
 
   function openSettings(view = 'main') {
     setSettingsView(view)
+    setSignInOnly(view === 'signin')
     setSettingsOpen(true)
     setEditing(false)
   }
 
   function openAlbum(album) {
+    setJustAdded(null)
     setShufflePool(null)
     setDetail(album)
   }
@@ -259,6 +276,7 @@ export default function VinylApp() {
       const coverPath = ownCoverPath(album.image_url, user?.id)
       if (coverPath) supabase.storage.from('album-art').remove([coverPath])
     }
+    edits.current++
     setCollection(c => c.filter(r => r.id !== album.id))
     setShufflePool(p => p?.filter(r => r.id !== album.id) ?? null)
     setDetail(d => (d?.id === album.id ? null : d))
@@ -274,6 +292,7 @@ export default function VinylApp() {
       }
     }
     const apply = r => (r?.id === album.id ? { ...r, ...changes } : r)
+    edits.current++
     setCollection(c => c.map(apply))
     setShufflePool(p => p?.map(apply) ?? null)
     setDetail(apply)
@@ -287,13 +306,8 @@ export default function VinylApp() {
   async function rotateCover(album) {
     try {
       const oldPath = ownCoverPath(album.image_url, user?.id)
-      const { blob } = await rotateImage(album.image_url)
-      const fd = new FormData()
-      fd.append('file', new File([blob], 'cover.jpg', { type: 'image/jpeg' }))
-      const up = await fetch(apiUrl('/api/upload'), { method: 'POST', body: fd, headers: await authHeaders() })
-      const upData = await up.json()
-      if (upData.error) throw new Error(upData.error)
-      if (await updateRecord(album, { image_url: upData.url }) && oldPath) {
+      const image_url = await uploadCover(await rotateImage(album.image_url), user.id)
+      if (await updateRecord(album, { image_url }) && oldPath) {
         supabase.storage.from('album-art').remove([oldPath])
       }
     } catch (err) {
@@ -311,7 +325,9 @@ export default function VinylApp() {
   }
 
   function handleAdded(record) {
+    edits.current++
     setCollection(c => [record, ...c])
+    setJustAdded(record.id)
     setTab(record.wanted ? 'import' : 'albums')
     setWishOpen(!!record.wanted)
     setDetail(record)
@@ -319,6 +335,15 @@ export default function VinylApp() {
 
   // Your wish list inside Import, or the Wish List tab on a share link.
   const showWish = (tab === 'import' && wishOpen && canEdit) || tab === 'wishlist'
+
+  // Records that aren't yours: say so, and offer your own crate.
+  const banner = loaded && !viewingShared && !detail && !settingsOpen && tab !== 'import' && albums.length > 0 && (inDemo || !user) && (
+    <CrateBanner
+      text={inDemo ? 'You’re browsing a demo crate.' : 'You’re browsing a featured crate.'}
+      action={user ? 'My Crate' : 'Start Yours'}
+      onAction={() => (user ? setDemoChoice(false) : openSettings('signin'))}
+    />
+  )
 
   let nav = null
   if (detail) {
@@ -366,6 +391,7 @@ export default function VinylApp() {
     <div className="device">
       <div className="screen">
         {nav}
+        {banner}
         {settingsOpen ? (
           <SettingsScreen
             user={user}
@@ -373,9 +399,9 @@ export default function VinylApp() {
             setView={setSettingsView}
             onClose={() => setSettingsOpen(false)}
             albums={albums}
-            shareOwnerId={shareOwnerId}
+            shareOwnerId={viewedOwner}
             ask={ask}
-            signInOnly={viewingShared}
+            signInOnly={viewingShared || signInOnly}
           />
         ) : detail ? (
           <AlbumDetail
@@ -385,8 +411,13 @@ export default function VinylApp() {
             onFavorite={canManage ? toggleFavorite : null}
             onGotIt={canManage ? gotIt : null}
             // Only photos you uploaded; Discogs covers are already upright.
+            onAddAnother={canEdit && detail.id === justAdded && !detail.wanted ? () => switchTab('import') : null}
             onRotate={canEdit && ownCoverPath(detail.image_url, user?.id) ? rotateCover : null}
           />
+        ) : loadFailed && !loaded ? (
+          <LoadFailed onRetry={() => { setLoadFailed(false); setAttempt(n => n + 1) }} onDemo={showDemo} />
+        ) : !loaded ? (
+          <LoadingCrate />
         ) : showWish ? (
           <AlbumList
             kind="wishlist"
@@ -398,10 +429,12 @@ export default function VinylApp() {
           />
         ) : tab === 'import' ? (
           canEdit
-            ? <ImportScreen user={user} onAdded={handleAdded} ask={ask} wishCount={wishList.length} onOpenWishList={() => setWishOpen(true)} />
-            : <SignInPrompt onSignIn={() => openSettings('signin')} />
-        ) : showWelcome && tab !== 'import' ? (
+            ? <ImportScreen user={user} onAdded={handleAdded} ask={ask} firstTime={albums.length === 0} wishCount={wishList.length} onOpenWishList={() => setWishOpen(true)} />
+            : <Welcome onSignIn={() => openSettings('signin')} onDemo={albums.length ? null : showDemo} />
+        ) : showWelcome ? (
           <Welcome onSignIn={() => openSettings('signin')} onDemo={showDemo} />
+        ) : canEdit && albums.length === 0 ? (
+          <FirstRecord onAdd={() => switchTab('import')} />
         ) : tab === 'albums' || (viewingShared && tab !== 'coverflow') ? (
           <AlbumList
             // Remount once the URL is read so a shared link's genre takes effect.

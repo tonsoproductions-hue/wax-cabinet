@@ -6,22 +6,30 @@ import { authRedirectUrl } from '@/lib/native'
 import { NavBar, Chevron, Spinner } from '@/components/ui'
 import ModelPicker from '@/components/ModelPicker'
 import ThemePreview from '@/components/ThemePreview'
-import { THEMES } from '@/lib/themes'
+import { THEMES, THEME_GROUPS } from '@/lib/themes'
 import { useTheme, setTheme } from '@/lib/use-theme'
 
 // Email sign-in: a link (and a 6-digit code, for the app) that also creates
 // the account on first use. Password sign-in exists for accounts that were
-// given one, such as the App Review demo account.
+// given one, such as the App Review demo account. Signing in closes this
+// screen (VinylApp watches for it), whichever way it happens.
 function SignInForm({ onBack, backLabel = 'Settings', ask }) {
   const [email, setEmail] = useState('')
   const [stage, setStage] = useState('email') // email → code, or password
   const [code, setCode] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
+  const [wait, setWait] = useState(0) // seconds until another code can be sent
   const address = email.trim()
 
+  useEffect(() => {
+    if (!wait) return
+    const timer = setTimeout(() => setWait(wait - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [wait])
+
   async function sendLink(e) {
-    e.preventDefault()
+    e?.preventDefault()
     setBusy(true)
     const { error } = await supabase.auth.signInWithOtp({
       email: address,
@@ -33,6 +41,8 @@ function SignInForm({ onBack, backLabel = 'Settings', ask }) {
       return
     }
     setStage('code')
+    setCode('')
+    setWait(60)
   }
 
   async function verifyCode(e) {
@@ -40,8 +50,7 @@ function SignInForm({ onBack, backLabel = 'Settings', ask }) {
     setBusy(true)
     const { error } = await supabase.auth.verifyOtp({ email: address, token: code.trim(), type: 'email' })
     setBusy(false)
-    if (error) ask('Code Didn’t Work', 'Check the code in the email, or tap the link instead.')
-    else onBack()
+    if (error) ask('Code Didn’t Work', 'Check the code in the email, or send a new one.')
   }
 
   async function signInWithPassword(e) {
@@ -50,13 +59,12 @@ function SignInForm({ onBack, backLabel = 'Settings', ask }) {
     const { error } = await supabase.auth.signInWithPassword({ email: address, password })
     setBusy(false)
     if (error) ask('Couldn’t Sign In', 'That email and password don’t match.')
-    else onBack()
   }
 
   const emailCell = (
     <label className="cell field">
       <span className="field-label">Email</span>
-      <input type="email" required autoComplete="email" autoCapitalize="none" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" disabled={stage === 'code'} />
+      <input type="email" autoFocus required autoComplete="email" autoCapitalize="none" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" disabled={stage === 'code'} />
     </label>
   )
 
@@ -70,13 +78,14 @@ function SignInForm({ onBack, backLabel = 'Settings', ask }) {
             {emailCell}
             <label className="cell field">
               <span className="field-label">Code</span>
-              <input inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} placeholder="6-digit code" />
+              <input autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} placeholder="6-digit code" />
             </label>
           </div>
           <div className="group-footer">We sent a sign-in link and code to {address}. Tap the link on this device, or type the code here.</div>
           <button className="big-btn" type="submit" disabled={busy || code.length < 6}>{busy ? 'Checking…' : 'Sign In'}</button>
           <div className="button-row" style={{ marginTop: 12 }}>
-            <button type="button" className="gloss-btn" onClick={() => { setStage('email'); setCode('') }}>Use a Different Email</button>
+            <button type="button" className="gloss-btn" onClick={() => setStage('email')}>Change Email</button>
+            <button type="button" className="gloss-btn" disabled={busy || wait > 0} onClick={() => sendLink()}>{wait ? `New Code in ${wait}s` : 'Send a New Code'}</button>
           </div>
         </form>
       ) : stage === 'password' ? (
@@ -86,7 +95,7 @@ function SignInForm({ onBack, backLabel = 'Settings', ask }) {
             {emailCell}
             <label className="cell field">
               <span className="field-label">Password</span>
-              <input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} />
+              <input type="password" autoFocus required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} />
             </label>
           </div>
           <button className="big-btn" type="submit" disabled={busy || !address.includes('@') || !password}>{busy ? 'Signing In…' : 'Sign In'}</button>
@@ -118,8 +127,44 @@ function Switch({ on, onChange, disabled }) {
   )
 }
 
-// signInOnly: opened from a share link, where Sign In is all Settings offers
-// and Back returns to the shared crate.
+// Settings → Appearance: every look, in groups.
+function AppearanceScreen({ theme, onBack }) {
+  return (
+    <>
+      <NavBar title="Appearance" left={<button className="bar-btn back" onClick={onBack}>Settings</button>} />
+      <div className="scroll pinstripes" role="radiogroup" aria-label="Appearance"
+        onKeyDown={event => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
+          if (!step) return
+          event.preventDefault()
+          const options = Array.from(event.currentTarget.querySelectorAll('[role=radio]'))
+          const next = options[(options.indexOf(event.target) + step + options.length) % options.length]
+          next.click()
+          next.focus()
+        }}
+      >
+        {THEME_GROUPS.map(group => (
+          <div key={group.name} role="group" aria-label={group.name}>
+            <div className="group-label">{group.name}</div>
+            <div className="appearance">
+              {group.themes.map(id => THEMES[id]).map(t => (
+                <button key={t.id} className="theme-card" role="radio" aria-checked={t.id === theme.id}
+                  tabIndex={t.id === theme.id ? 0 : -1} onClick={() => setTheme(t.id)}>
+                  <ThemePreview theme={t} />
+                  <span>{t.name}<small>{t.blurb}</small></span>
+                  {t.id === theme.id && <span className="check" aria-hidden="true">✓</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div className="group-footer">Saved on this device.</div>
+      </div>
+    </>
+  )
+}
+
+// signInOnly: Sign In opened straight from a crate, so Back returns to it.
 export default function SettingsScreen({ user, view, setView, onClose, albums, shareOwnerId, ask, signInOnly }) {
   const [shareGenre, setShareGenre] = useState('All')
   const [busy, setBusy] = useState(null) // 'signout' | 'delete' | 'public'
@@ -136,6 +181,8 @@ export default function SettingsScreen({ user, view, setView, onClose, albums, s
 
   if (signInOnly) return <SignInForm onBack={onClose} backLabel="Back" ask={ask} />
   if (view === 'signin') return <SignInForm onBack={() => setView('main')} ask={ask} />
+
+  if (view === 'appearance') return <AppearanceScreen theme={theme} onBack={() => setView('main')} />
 
   const genres = ['All', ...[...new Set(albums.map(a => a.genre).filter(Boolean))].sort()]
   const isPublic = profile?.collection_public ?? true
@@ -223,27 +270,13 @@ export default function SettingsScreen({ user, view, setView, onClose, albums, s
         )}
 
         <div className="group-label">Appearance</div>
-        <div className="appearance" role="radiogroup" aria-label="Appearance"
-          onKeyDown={event => {
-            const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
-            if (!step) return
-            event.preventDefault()
-            const options = Array.from(event.currentTarget.children)
-            const next = options[(options.indexOf(event.target) + step + options.length) % options.length]
-            next.click()
-            next.focus()
-          }}
-        >
-          {Object.values(THEMES).map(t => (
-            <button key={t.id} className="theme-card" role="radio" aria-checked={t.id === theme.id}
-              tabIndex={t.id === theme.id ? 0 : -1} onClick={() => setTheme(t.id)}>
-              <ThemePreview theme={t} />
-              <span>{t.name}</span>
-              {t.id === theme.id && <span className="check" aria-hidden="true">✓</span>}
-            </button>
-          ))}
+        <div className="group">
+          <button className="cell" onClick={() => setView('appearance')}>
+            <ThemePreview theme={theme} />
+            <span className="grow">{theme.name}<small>{theme.blurb}</small></span>
+            <Chevron />
+          </button>
         </div>
-        <div className="group-footer">Changes the look of the whole app on this device.</div>
 
         <ModelPicker />
 

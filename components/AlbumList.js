@@ -58,12 +58,12 @@ export default function AlbumList({ albums, kind = 'albums', readOnly, initialGe
           ) : wishes ? (
             <>
               <strong>Your Wish List Is Empty</strong>
-              <small>Find a record on the Import tab, then tap Add to Wish List. When you buy it, tap Got It to move it into your collection.</small>
+              <small>Find a record on the Add tab, then tap Add to Wish List. When you buy it, tap Got It to move it into your collection.</small>
             </>
           ) : (
             <>
               <strong>No Albums</strong>
-              <small>Add a record from the Import tab. Photograph the cover and Vinyl Cabinet looks up the pressing for you.</small>
+              <small>Add a record from the Add tab. Photograph the cover and Vinyl Cabinet looks up the pressing for you.</small>
             </>
           )}
         </div>

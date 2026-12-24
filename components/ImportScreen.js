@@ -1,9 +1,9 @@
 'use client'
-import { useRef, useState } from 'react'
-import { supabase, authHeaders, apiUrl } from '@/lib/supabase'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { supabase, authHeaders, apiUrl, uploadCover, ownCoverPath } from '@/lib/supabase'
 import { GENRES, CONDITIONS } from '@/lib/genres'
 import { Chevron, Spinner } from '@/components/ui'
-import { rotateImage } from '@/lib/images'
+import { prepareCover, rotateImage, toBase64 } from '@/lib/images'
 import { getScanMode } from '@/lib/models'
 
 const EMPTY_FORM = {
@@ -22,15 +22,45 @@ const TEXT_FIELDS = [
 
 // The server gives up on Claude within ~35s and on Discogs within 10s; these
 // are the app's own backstops.
+const PHOTO_TIMEOUT_MS = 20_000
 const CLAUDE_TIMEOUT_MS = 45_000
 const DISCOGS_TIMEOUT_MS = 15_000
 
 // Discogs serves a blank spacer.gif for releases without artwork.
 const realCover = url => (url && !url.endsWith('.gif') ? url : null)
 
-export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpenWishList }) {
-  const [imageData, setImageData] = useState(null)
-  const [imageFile, setImageFile] = useState(null)
+const LOADING_RELEASE = 'Loading release details…'
+
+function PhotoInput({ onFile, ...props }) {
+  return <input type="file" accept="image/*" className="photo-input" onChange={e => { onFile(e.target.files[0]); e.target.value = '' }} {...props} />
+}
+
+function PhotoCell({ className, title, text, onFile, ...props }) {
+  const [dragging, setDragging] = useState(false)
+  return (
+    <label
+      className={`cell tappable photo-cell ${className}${dragging ? ' dragging' : ''}`}
+      onDragOver={e => { e.preventDefault(); setDragging(true) }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={e => { e.preventDefault(); setDragging(false); onFile(e.dataTransfer.files[0]) }}
+    >
+      <PhotoInput onFile={onFile} {...props} />
+      <span className="photo-icon">
+        <svg viewBox="0 0 30 30" fill="#4a4a4a" aria-hidden="true">
+          <path fillRule="evenodd" d="M5 9h3.2l2-3h7.6l2 3H23a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 23 23H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 9zm9 2.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10z" />
+        </svg>
+      </span>
+      <span className="grow">{title}<small>{text}</small></span>
+    </label>
+  )
+}
+
+// Releases already looked up, so going back to a pressing is instant.
+const releases = new Map()
+
+// firstTime: the crate is empty, so say how to get a good photo.
+export default function ImportScreen({ user, onAdded, ask, firstTime, wishCount = 0, onOpenWishList }) {
+  const [photo, setPhoto] = useState(null) // { blob, url } once resized
   const [processing, setProcessing] = useState(false)
   const [progress, setProgress] = useState(0)
   const [procStatus, setProcStatus] = useState('')
@@ -38,9 +68,9 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
   const [selectedDiscogs, setSelectedDiscogs] = useState(null)
   const [tracklist, setTracklist] = useState([])
   const [saving, setSaving] = useState(false)
-  const [dragging, setDragging] = useState(false)
   const [form, setForm] = useState(EMPTY_FORM)
   const [identifiedBy, setIdentifiedBy] = useState(null)
+  const [identified, setIdentified] = useState(false)
   // Fixing a wrong match: answers the owner rejected, their hint for Claude,
   // and a free-text Discogs search.
   const [rejected, setRejected] = useState([])
@@ -55,46 +85,78 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
   // With both a photo and a chosen pressing, the Discogs cover is saved
   // unless the owner picks their own photo.
   const [usePhoto, setUsePhoto] = useState(false)
-  const started = !!(imageData || textQuery)
+  const started = !!(photo || textQuery || processing)
 
-  function handleFile(file) {
-    if (!file || !file.type.startsWith('image/')) return
+  // Shows a photo by its blob, releasing the one before it.
+  const photoUrl = useRef(null)
+  function showPhoto(blob) {
+    if (photoUrl.current) URL.revokeObjectURL(photoUrl.current)
+    photoUrl.current = blob ? URL.createObjectURL(blob) : null
+    setPhoto(blob ? { blob, url: photoUrl.current } : null)
+  }
+
+  // Once it's clear the owner's own photo will be the cover, it uploads while
+  // they check the details, so saving doesn't wait for it. If they change
+  // their mind, the upload is deleted.
+  const early = useRef(null) // { blob, url: promise }
+  function uploadEarly(blob) {
+    if (!blob || early.current?.blob === blob) return
+    discardUpload()
+    const url = uploadCover(blob, user.id)
+    url.catch(() => {}) // saving tries again and reports it
+    early.current = { blob, url }
+  }
+  function discardUpload() {
+    early.current?.url
+      .then(url => supabase.storage.from('album-art').remove([ownCoverPath(url, user.id)]))
+      .catch(() => {})
+    early.current = null
+  }
+  const uploadedCover = blob => (early.current?.blob === blob
+    ? early.current.url.catch(() => uploadCover(blob, user.id))
+    : uploadCover(blob, user.id))
+
+  // Everything known about the last record, cleared before starting another.
+  function clearRecord() {
+    discardUpload()
+    showPhoto(null)
     setTextQuery('')
+    setDiscogsResults([])
+    setSelectedDiscogs(null)
     setDiscogsCover(null)
     setUsePhoto(false)
-    const reader = new FileReader()
-    reader.onload = (e) => {
-      // Resize before sending to the vision model, and upload the resize rather
-      // than the original (phone photos are several MB; storage is the main cost).
-      const img = new Image()
-      img.onload = async () => {
-        const canvas = document.createElement('canvas')
-        const maxSize = 800
-        let w = img.width
-        let h = img.height
-        if (w > maxSize || h > maxSize) {
-          if (w > h) { h = (h / w) * maxSize; w = maxSize }
-          else { w = (w / h) * maxSize; h = maxSize }
-        }
-        canvas.width = w
-        canvas.height = h
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h)
-        const resized = canvas.toDataURL('image/jpeg', 0.85)
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85))
-        setImageFile(new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }))
-        setImageData(resized)
-        setProgress(10)
-        setDiscogsResults([])
-        setSelectedDiscogs(null)
-        setTracklist([])
-        setRejected([])
-        setHint('')
-        setDiscogsQuery('')
-        await identify({ base64: resized.split(',')[1], mediaType: 'image/jpeg' })
-      }
-      img.src = e.target.result
+    setTracklist([])
+    setRejected([])
+    setHint('')
+    setDiscogsQuery('')
+    setIdentifiedBy(null)
+    setIdentified(false)
+    setForm(EMPTY_FORM)
+  }
+
+  async function handleFile(file) {
+    if (!file) return
+    clearRecord()
+    const req = startRequest(PHOTO_TIMEOUT_MS)
+    setProcessing(true)
+    setProgress(10)
+    setProcStatus('Preparing your photo…')
+    let blob
+    try {
+      // Claude reads the resize and storage keeps it; the original stays on the device.
+      blob = await prepareCover(file)
+      endRequest(req)
+      if (isStale(req)) return
+    } catch (err) {
+      endRequest(req)
+      if (isStale(req)) return
+      console.error('prepareCover failed:', err)
+      resetImport()
+      ask('Couldn’t Open That Photo', 'Try a JPEG or PNG, or take a new photo.')
+      return
     }
-    reader.readAsDataURL(file)
+    showPhoto(blob)
+    identify({ photo: blob })
   }
 
   // One request at a time: a new scan or search, or Start Over, cancels the
@@ -118,6 +180,15 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
     active.current = null
   }
 
+  const discardOnLeave = useEffectEvent(discardUpload)
+  // Leaving the screen stops whatever it was waiting for.
+  useEffect(() => () => {
+    if (photoUrl.current) URL.revokeObjectURL(photoUrl.current)
+    active.current?.controller.abort()
+    active.current = null
+    discardOnLeave()
+  }, [])
+
   function finishProcessing(status) {
     setProcessing(false)
     setProgress(100)
@@ -125,11 +196,9 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
   }
 
   // What Claude identifies from: the photo, or the words typed in the search box.
-  const currentSource = () => (imageData
-    ? { base64: imageData.split(',')[1], mediaType: 'image/jpeg' }
-    : { text: textQuery })
+  const currentSource = () => (photo ? { photo: photo.blob } : { text: textQuery })
 
-  // source: { base64, mediaType } for a photo or { text } for a typed search.
+  // source: { photo } (a JPEG blob) or { text } for a typed search.
   // retry: the owner says the last answer was wrong (or added a hint), so the
   // server skips to a stronger model and avoids the rejected answers.
   async function identify(source, { retry = false, hint: withHint, rejected: skip } = {}) {
@@ -141,10 +210,12 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
       : (retry ? 'Claude is taking a closer look…' : 'Claude is reading the cover…'))
     setProgress(25)
     try {
+      const [base64, auth] = await Promise.all([isText ? null : toBase64(source.photo), authHeaders()])
+      const content = isText ? { text: source.text } : { base64, mediaType: 'image/jpeg' }
       const resp = await fetch(apiUrl('/api/claude'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
-        body: JSON.stringify({ ...source, scanMode: getScanMode(), retry, hint: withHint || undefined, rejected: skip?.length ? skip : undefined }),
+        headers: { 'Content-Type': 'application/json', ...auth },
+        body: JSON.stringify({ ...content, scanMode: getScanMode(), retry, hint: withHint || undefined, rejected: skip?.length ? skip : undefined }),
         signal: req.controller.signal,
       })
       const { error, album, identifiedBy: model, repeated } = await resp.json()
@@ -168,13 +239,14 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
       }
       // A new answer replaces the old pick, so drop its Discogs id, price and tracks.
       setForm(f => ({ ...f, ...album, discogs_id: '', market_value: '' }))
+      setIdentified(true)
       setSelectedDiscogs(null)
       setDiscogsCover(null)
       setTracklist([])
       const query = `${album.artist} ${album.title}`.trim()
       setDiscogsQuery(query)
       setProgress(55)
-      await searchDiscogs(query)
+      await searchDiscogs(query, source.photo)
     } catch (err) {
       endRequest(req)
       if (isStale(req)) return
@@ -203,18 +275,8 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
     e.preventDefault()
     const q = searchText.trim()
     if (!q) return
-    setImageData(null)
-    setImageFile(null)
+    clearRecord()
     setTextQuery(q)
-    setDiscogsResults([])
-    setSelectedDiscogs(null)
-    setDiscogsCover(null)
-    setTracklist([])
-    setRejected([])
-    setHint('')
-    setDiscogsQuery('')
-    setIdentifiedBy(null)
-    setForm(EMPTY_FORM)
     setProgress(10)
     identify({ text: q })
   }
@@ -226,7 +288,8 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
     searchDiscogs(discogsQuery.trim())
   }
 
-  async function searchDiscogs(q) {
+  // photo: becomes the cover if Discogs has nothing.
+  async function searchDiscogs(q, photo) {
     const req = startRequest(DISCOGS_TIMEOUT_MS)
     setProcessing(true)
     setProcStatus('Searching Discogs…')
@@ -238,6 +301,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
       if (data.error) throw new Error(data.error)
       const results = data.results?.slice(0, 4) || []
       setDiscogsResults(results)
+      if (!results.length) uploadEarly(photo)
       finishProcessing(results.length > 0 ? 'Choose your pressing below.' : 'No Discogs matches. Fill in the details below.')
     } catch (err) {
       endRequest(req)
@@ -254,13 +318,17 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
     setSelectedDiscogs(result.id)
     setDiscogsCover(realCover(result.cover_image) || realCover(result.thumb))
     setForm(f => ({ ...f, discogs_id: String(result.id) }))
-    setProcStatus('Loading release details…')
+    setProcStatus(LOADING_RELEASE)
     const req = startRequest(DISCOGS_TIMEOUT_MS)
     let d
     try {
-      const resp = await fetch(apiUrl(`/api/discogs?id=${result.id}`), { signal: req.controller.signal })
-      d = await resp.json()
+      d = releases.get(result.id)
+      if (!d) {
+        const resp = await fetch(apiUrl(`/api/discogs?id=${result.id}`), { signal: req.controller.signal })
+        d = await resp.json()
+      }
       endRequest(req)
+      if (!d.error) releases.set(result.id, d)
       if (isStale(req)) return
       if (d.error) throw new Error(d.error)
     } catch (err) {
@@ -289,9 +357,9 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
   // Turns the photo that will be saved; Claude has already read it either way.
   async function rotatePhoto() {
     try {
-      const { blob, dataUrl } = await rotateImage(imageData)
-      setImageData(dataUrl)
-      setImageFile(f => new File([blob], f?.name || 'cover.jpg', { type: 'image/jpeg' }))
+      const turned = await rotateImage(photo.blob)
+      showPhoto(turned)
+      if (early.current) uploadEarly(turned)
     } catch (err) {
       ask('Couldn’t Rotate Photo', err.message)
     }
@@ -299,23 +367,11 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
 
   function resetImport() {
     cancelRequest()
-    setImageData(null)
-    setImageFile(null)
-    setDiscogsResults([])
-    setSelectedDiscogs(null)
-    setTracklist([])
+    clearRecord()
     setProcessing(false)
     setProgress(0)
     setProcStatus('')
-    setIdentifiedBy(null)
-    setRejected([])
-    setHint('')
-    setDiscogsQuery('')
     setSearchText('')
-    setTextQuery('')
-    setDiscogsCover(null)
-    setUsePhoto(false)
-    setForm(EMPTY_FORM)
   }
 
   // wanted: save to the wish list instead of the collection.
@@ -324,16 +380,8 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
     try {
       // The chosen pressing's Discogs cover is used when there is one (no upload);
       // otherwise, or if the owner chose their own photo, the photo is uploaded.
-      const uploadPhoto = imageFile && (usePhoto || !discogsCover)
-      let image_url = uploadPhoto ? null : discogsCover
-      if (uploadPhoto) {
-        const fd = new FormData()
-        fd.append('file', imageFile)
-        const up = await fetch(apiUrl('/api/upload'), { method: 'POST', body: fd, headers: await authHeaders() })
-        const upData = await up.json()
-        if (upData.error) throw new Error(`Cover upload failed: ${upData.error}`)
-        image_url = upData.url
-      }
+      const uploadPhoto = photo && (usePhoto || !discogsCover)
+      const image_url = uploadPhoto ? await uploadedCover(photo.blob) : discogsCover
 
       const { data, error } = await supabase.from('vinyl_records').insert([{
         ...form,
@@ -348,6 +396,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
       }]).select()
       if (error) throw new Error(error.message)
 
+      if (uploadPhoto) early.current = null // it belongs to the record now
       resetImport()
       onAdded(data[0])
     } catch (err) {
@@ -358,41 +407,40 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
     }
   }
 
+  const loadingRelease = !!selectedDiscogs && procStatus === LOADING_RELEASE
+  const canSave = !saving && !loadingRelease && !!(form.artist.trim() || form.title.trim())
+
   const set = key => e => setForm(f => ({ ...f, [key]: e.target.value }))
 
   return (
     <div className="scroll pinstripes">
-      <div className="group-label">New Record</div>
-      <div className="group">
-        <label
-          className={`cell tappable photo-cell${dragging ? ' dragging' : ''}`}
-          onDragOver={e => { e.preventDefault(); setDragging(true) }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={e => { e.preventDefault(); setDragging(false); handleFile(e.dataTransfer.files[0]) }}
-        >
-          <input type="file" accept="image/*" className="photo-input" onChange={e => { handleFile(e.target.files[0]); e.target.value = '' }} />
-          <span className="photo-icon">
-            <svg viewBox="0 0 30 30" fill="#4a4a4a" aria-hidden="true">
-              <path fillRule="evenodd" d="M5 9h3.2l2-3h7.6l2 3H23a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 23 23H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 9zm9 2.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10z" />
-            </svg>
-          </span>
-          <span className="grow">
-            {imageData ? 'Choose Another Photo' : 'Choose Album Photo'}
-            <small>Or drop a cover photo here</small>
-          </span>
-          <Chevron />
-        </label>
-        <form className="cell field compose" onSubmit={searchByText}>
-          <span className="field-label">Name</span>
-          <input aria-label="Artist, album or a description" type="search" value={searchText} onChange={e => setSearchText(e.target.value)} maxLength={300} enterKeyHint="search" placeholder="Artist, album or a description" />
-          <button className="cell-btn" type="submit" disabled={!searchText.trim()}>Find</button>
-        </form>
-      </div>
-      <div className="group-footer">Claude reads the cover or what you type, then Discogs finds the pressing.</div>
-
-      {/* Hidden mid-scan so it doesn't sit between the photo and its results. */}
+      {/* Hidden mid-scan so nothing sits above the results. */}
       {!started && (
         <>
+          {firstTime && (
+            <div className="first-tip">
+              <strong>Add your first record</strong>
+              <span>Lay it flat in even light and fill the frame with the cover.</span>
+            </div>
+          )}
+          <div className="group">
+            {/* Phones open the camera in one tap, with the library a row below.
+                Computers get one target that also takes a dropped file. */}
+            <PhotoCell className="on-touch" capture="environment" onFile={handleFile} title="Take a Photo" text="Point your camera at the cover" />
+            <PhotoCell className="on-mouse" onFile={handleFile} title="Choose Album Photo" text="Or drop a cover photo here" />
+            <label className="cell tappable on-touch library-cell">
+              <PhotoInput onFile={handleFile} />
+              <span className="grow">Choose from Library</span>
+              <Chevron />
+            </label>
+            <form className="cell field compose" onSubmit={searchByText}>
+              <span className="field-label">No photo?</span>
+              <input aria-label="Artist, album or a description" type="search" value={searchText} onChange={e => setSearchText(e.target.value)} maxLength={300} enterKeyHint="search" placeholder="Artist, album or a description" />
+              <button className="cell-btn" type="submit" disabled={!searchText.trim()}>Find</button>
+            </form>
+          </div>
+          <div className="group-footer">Claude reads the cover or what you type, then Discogs finds the pressing.</div>
+
           <div className="group">
             <button className="cell" onClick={onOpenWishList}>
               <span className="grow">Wish List</span>
@@ -408,14 +456,14 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
         <>
           <div className="group">
             <div className="cell proc-cell">
-              {imageData
+              {photo
                 // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={imageData} className="thumb" alt="" />
+                ? <img src={photo.url} className="thumb" alt="" />
                 : <span className="thumb search-thumb" aria-hidden="true">
                     <svg viewBox="0 0 14 14"><circle cx="5.5" cy="5.5" r="4.2" fill="none" stroke="#7f7f7f" strokeWidth="1.6" /><path d="M8.6 8.6L13 13" stroke="#7f7f7f" strokeWidth="1.8" strokeLinecap="round" /></svg>
                   </span>}
               <div className="grow">
-                {processing ? 'Identifying…' : 'Identified'}
+                {identified || selectedDiscogs ? [form.title, form.artist].filter(Boolean).join(' by ') : processing ? 'Identifying…' : 'Not identified'}
                 {textQuery && <small className="ellipsis">“{textQuery}”</small>}
                 <small>{procStatus}</small>
                 {identifiedBy && !processing && <small>Read by {identifiedBy}</small>}
@@ -425,7 +473,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
             </div>
           </div>
           <div className="button-row">
-            {imageData && <button className="gloss-btn" onClick={rotatePhoto}>↻ Rotate Photo</button>}
+            {photo && <button className="gloss-btn" onClick={rotatePhoto}>↻ Rotate Photo</button>}
             <button className="gloss-btn" onClick={resetImport}>Start Over</button>
           </div>
         </>
@@ -465,7 +513,7 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
               </span>
               <Chevron />
             </button>
-            {imageData && (
+            {photo && (
               // A typed search is already the hint, so this is only for photos.
               <form className="cell field compose" onSubmit={askWithHint}>
                 <span className="field-label">Hint</span>
@@ -479,13 +527,13 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
               <button className="cell-btn" type="submit" disabled={!discogsQuery.trim()}>Search</button>
             </form>
           </div>
-          <div className="group-footer">{imageData ? 'Ask Again and Hint use' : 'Ask Again uses'} a stronger model. Picking a Discogs pressing above fills in its details.</div>
+          <div className="group-footer">{photo ? 'Ask Again and Hint use' : 'Ask Again uses'} a stronger model. Picking a Discogs pressing above fills in its details.</div>
         </>
       )}
 
       {started && !processing && (
         <>
-          {imageData && discogsCover && (
+          {photo && discogsCover && (
             <>
               <div className="group-label">Cover Art</div>
               <div className="group">
@@ -498,9 +546,9 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
                   </span>
                   {!usePhoto && <span className="check">✓</span>}
                 </button>
-                <button className="cell" aria-pressed={usePhoto} onClick={() => setUsePhoto(true)}>
+                <button className="cell" aria-pressed={usePhoto} onClick={() => { setUsePhoto(true); uploadEarly(photo.blob) }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={imageData} className="thumb" alt="" />
+                  <img src={photo.url} className="thumb" alt="" />
                   <span className="grow">
                     Use My Photo
                     <small>Show your own copy</small>
@@ -550,12 +598,13 @@ export default function ImportScreen({ user, onAdded, ask, wishCount = 0, onOpen
             </>
           )}
 
-          <button className="big-btn" onClick={() => addRecord()} disabled={!!saving}>
-            {saving === 'collection' ? 'Saving…' : 'Add to Collection'}
-          </button>
-          <div className="button-row add-wish">
-            <button className="gloss-btn" onClick={() => addRecord({ wanted: true })} disabled={!!saving}>
+          {/* Stays in view, so a good match can be saved without scrolling past the details. */}
+          <div className="save-bar">
+            <button className="gloss-btn" onClick={() => addRecord({ wanted: true })} disabled={!canSave}>
               {saving === 'wishlist' ? 'Saving…' : 'Add to Wish List'}
+            </button>
+            <button className="big-btn" onClick={() => addRecord()} disabled={!canSave}>
+              {saving === 'collection' ? 'Saving…' : 'Add to Collection'}
             </button>
           </div>
         </>

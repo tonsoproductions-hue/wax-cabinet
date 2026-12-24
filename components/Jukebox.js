@@ -60,7 +60,7 @@ export default function Jukebox({ albums, index, setIndex, onSelect, onMenu, onS
           <b>{current ? `${letter}${slot + 1}` : '--'}</b>
           <span>
             <strong>{current?.title || (albums.length ? 'Untitled' : 'No Albums')}</strong>
-            <em>{current ? [current.artist, current.year].filter(Boolean).join(' · ') : 'Add a record from the Import tab'}</em>
+            <em>{current ? [current.artist, current.year].filter(Boolean).join(' · ') : 'Add a record from the Add tab'}</em>
           </span>
         </div>
 
