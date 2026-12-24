@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { CoverArt, Spinner } from '@/components/ui'
 import { apiUrl } from '@/lib/supabase'
 
-export default function AlbumDetail({ album, onDelete, onFavorite, onGotIt, onRotate }) {
+export default function AlbumDetail({ album, onDelete, onFavorite, onGotIt, onRotate, onAddAnother }) {
   const [fetched, setFetched] = useState(null)
   const [rotating, setRotating] = useState(false)
   const needsTracks = !album.tracklist?.length && !!album.discogs_id
@@ -30,7 +30,7 @@ export default function AlbumDetail({ album, onDelete, onFavorite, onGotIt, onRo
   return (
     <div className="scroll detail push-in">
       <div className="detail-art">
-        <CoverArt album={album} />
+        <CoverArt album={album} eager />
         <div className="reflection" aria-hidden="true"><CoverArt album={album} /></div>
       </div>
       <div className="detail-titles">
@@ -38,6 +38,7 @@ export default function AlbumDetail({ album, onDelete, onFavorite, onGotIt, onRo
         <span>{album.artist}</span>
         {album.year && <small>{album.year}</small>}
         <div className="detail-actions">
+          {onAddAnother && <button className="pill-btn on" onClick={onAddAnother}>＋ Add Another</button>}
           {onFavorite && !album.wanted && (
             <button
               className={`pill-btn${album.favorite ? ' on' : ''}`}

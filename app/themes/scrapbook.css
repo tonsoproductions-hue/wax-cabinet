@@ -127,6 +127,6 @@
 /* Settings → Appearance and home page miniature: a taped polaroid on dot paper. */
 .theme-preview.scrapbook { background: linear-gradient(#ece2cc 1px, transparent 1px) 0 0 / 12px 12px, linear-gradient(90deg, #ece2cc 1px, transparent 1px) 0 0 / 12px 12px, var(--page); }
 .theme-preview.scrapbook > span { width: 44%; height: 78%; background: #fff; box-shadow: 0 4px 10px #33261a33; transform: rotate(-6deg); }
-.theme-preview.scrapbook i:first-child { inset: 7% 8% 24%; background: url(/after-hours.webp) center/cover; }
+.theme-preview.scrapbook i:first-child { inset: 7% 8% 24%; background: url(/after-hours-small.webp) center/cover; }
 .theme-preview.scrapbook i:nth-child(2) { width: 60%; height: 14%; top: -6%; left: 20%; background: repeating-linear-gradient(-45deg, #f9b4a2 0 4px, #fbc8ba 4px 8px); transform: rotate(4deg); }
 .theme-preview.scrapbook i:last-child { width: 26%; height: 18%; right: -30%; bottom: 8%; background: var(--bar); clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }

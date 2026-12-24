@@ -129,7 +129,6 @@ button.cell { padding-top: 6px; padding-bottom: 6px; }
 .track-cell .pos { width: 30px; flex: none; }
 .track-cell .dur { flex: none; }
 .button-row { display: flex; gap: 8px; margin: -8px 0 18px; }
-.button-row.add-wish { margin-top: 10px; }
 .gloss-btn { flex: 1; }
 .big-btn { display: block; margin-top: 4px; }
 

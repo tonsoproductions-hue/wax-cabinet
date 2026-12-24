@@ -1,0 +1,752 @@
+[
+ {
+  "id": "demo-0",
+  "demo": true,
+  "artist": "Miles Davis",
+  "title": "Kind Of Blue",
+  "year": 2010,
+  "genre": "Jazz",
+  "label": "Columbia",
+  "image_url": "https://i.discogs.com/HocOgI_8yE8Ggm3X0gCbXOy0IjNiP_rNr2a24dizxz4/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3NzI0/MzItMTMwMjg0NjQ4/OC5qcGVn.jpeg",
+  "discogs_id": 2772432,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "So What",
+    "duration": "8:56"
+   },
+   {
+    "position": "A2",
+    "title": "Freddie Freeloader",
+    "duration": "9:32"
+   },
+   {
+    "position": "A3",
+    "title": "Blue In Green",
+    "duration": "5:27"
+   },
+   {
+    "position": "B1",
+    "title": "All Blues",
+    "duration": "11:34"
+   },
+   {
+    "position": "B2",
+    "title": "Flamenco Sketches",
+    "duration": "9:32"
+   }
+  ]
+ },
+ {
+  "id": "demo-1",
+  "demo": true,
+  "artist": "Fleetwood Mac",
+  "title": "Rumours",
+  "year": 1977,
+  "genre": "Rock",
+  "label": "Warner Bros. Records",
+  "image_url": "https://i.discogs.com/X2kgbJ7rhk0HNH39Nep8tTD_Fly6pmHk2KR_Lptjk88/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyNjM1/MS0xMjkyMjkzNjg1/LmpwZWc.jpeg",
+  "discogs_id": 526351,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Second Hand News",
+    "duration": "2:43"
+   },
+   {
+    "position": "A2",
+    "title": "Dreams",
+    "duration": "4:14"
+   },
+   {
+    "position": "A3",
+    "title": "Never Going Back Again",
+    "duration": "2:02"
+   },
+   {
+    "position": "A4",
+    "title": "Don't Stop",
+    "duration": "3:11"
+   },
+   {
+    "position": "A5",
+    "title": "Go Your Own Way",
+    "duration": "3:38"
+   },
+   {
+    "position": "A6",
+    "title": "Songbird",
+    "duration": "3:20"
+   },
+   {
+    "position": "B1",
+    "title": "The Chain",
+    "duration": "4:28"
+   },
+   {
+    "position": "B2",
+    "title": "You Make Loving Fun",
+    "duration": "3:31"
+   },
+   {
+    "position": "B3",
+    "title": "I Don't Want To Know",
+    "duration": "3:11"
+   },
+   {
+    "position": "B4",
+    "title": "Oh Daddy",
+    "duration": "3:54"
+   },
+   {
+    "position": "B5",
+    "title": "Gold Dust Woman",
+    "duration": "4:51"
+   }
+  ]
+ },
+ {
+  "id": "demo-2",
+  "demo": true,
+  "artist": "Marvin Gaye",
+  "title": "What's Going On",
+  "year": 1971,
+  "genre": "Soul",
+  "label": "Tamla",
+  "image_url": "https://i.discogs.com/fBe31DlFBl5CiCi80gHcbEFHHVxam_qA4pT30_23PeM/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NTkw/NDAtMTMxMTA0Mjg2/MS5qcGVn.jpeg",
+  "discogs_id": 1559040,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "What's Going On",
+    "duration": "3:51"
+   },
+   {
+    "position": "A2",
+    "title": "What's Happening Brother",
+    "duration": "2:57"
+   },
+   {
+    "position": "A3",
+    "title": "Flyin' High (In The Friendly Sky)",
+    "duration": "3:40"
+   },
+   {
+    "position": "A4",
+    "title": "Save The Children",
+    "duration": "3:04"
+   },
+   {
+    "position": "A5",
+    "title": "God Is Love",
+    "duration": "2:31"
+   },
+   {
+    "position": "A6",
+    "title": "Mercy Mercy Me (The Ecology)",
+    "duration": "3:05"
+   },
+   {
+    "position": "B1",
+    "title": "Right On",
+    "duration": "7:20"
+   },
+   {
+    "position": "B2",
+    "title": "Wholy Holy",
+    "duration": "3:20"
+   },
+   {
+    "position": "B3",
+    "title": "Inner City Blues (Make Me Wanna Holler)",
+    "duration": "5:16"
+   }
+  ]
+ },
+ {
+  "id": "demo-3",
+  "demo": true,
+  "artist": "Daft Punk",
+  "title": "Discovery",
+  "year": 2001,
+  "genre": "Electronic",
+  "label": "Virgin",
+  "image_url": "https://i.discogs.com/RsXfd7bN5NgcB-kUPIRoYdZ6uOjN_yybd1-qospDq-c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4Nzkt/MTc4ODc5NTYwNS0y/OTc4LmpwZWc.jpeg",
+  "discogs_id": 2879,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "One More Time",
+    "duration": ""
+   },
+   {
+    "position": "A2",
+    "title": "Aerodynamic",
+    "duration": ""
+   },
+   {
+    "position": "A3",
+    "title": "Digital Love",
+    "duration": ""
+   },
+   {
+    "position": "B1",
+    "title": "Harder, Better, Faster, Stronger",
+    "duration": ""
+   },
+   {
+    "position": "B2",
+    "title": "Crescendolls",
+    "duration": ""
+   },
+   {
+    "position": "B3",
+    "title": "Nightvision",
+    "duration": ""
+   },
+   {
+    "position": "B4",
+    "title": "Superheroes",
+    "duration": ""
+   },
+   {
+    "position": "C1",
+    "title": "High Life",
+    "duration": ""
+   },
+   {
+    "position": "C2",
+    "title": "Something About Us",
+    "duration": ""
+   },
+   {
+    "position": "C3",
+    "title": "Voyager",
+    "duration": ""
+   },
+   {
+    "position": "C4",
+    "title": "Veridis Quo",
+    "duration": ""
+   },
+   {
+    "position": "D1",
+    "title": "Short Circuit",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "id": "demo-4",
+  "demo": true,
+  "artist": "Pink Floyd",
+  "title": "The Dark Side Of The Moon",
+  "year": 2016,
+  "genre": "Rock",
+  "label": "Pink Floyd Records",
+  "image_url": "https://i.discogs.com/1fwskTLM6cfxbdNmBDJ8expl6wab0tEgxvuloLIqKh8/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkyODc4/MDktMTQ3OTc1MzIz/Ni05NjE3LmpwZWc.jpeg",
+  "discogs_id": 9287809,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Speak To Me",
+    "duration": "1:25"
+   },
+   {
+    "position": "A2",
+    "title": "Breathe (In The Air)",
+    "duration": "2:58"
+   },
+   {
+    "position": "A3",
+    "title": "On The Run",
+    "duration": "3:39"
+   },
+   {
+    "position": "A4",
+    "title": "Time",
+    "duration": "6:43"
+   },
+   {
+    "position": "A5",
+    "title": "The Great Gig In The Sky",
+    "duration": "4:38"
+   },
+   {
+    "position": "B1",
+    "title": "Money",
+    "duration": "6:25"
+   },
+   {
+    "position": "B2",
+    "title": "Us And Them",
+    "duration": "7:50"
+   },
+   {
+    "position": "B3",
+    "title": "Any Colour You Like",
+    "duration": "3:20"
+   },
+   {
+    "position": "B4",
+    "title": "Brain Damage",
+    "duration": "3:45"
+   },
+   {
+    "position": "B5",
+    "title": "Eclipse",
+    "duration": "1:55"
+   }
+  ]
+ },
+ {
+  "id": "demo-5",
+  "demo": true,
+  "artist": "Stevie Wonder",
+  "title": "Songs In The Key Of Life",
+  "year": 1976,
+  "genre": "Jazz",
+  "label": "Tamla",
+  "image_url": "https://i.discogs.com/cmalBxXo_YdO90ufVWF7sBjqvA6H4dkbTagkhkMbSZk/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NjY1/MC0xNDkxMDEwNTM4/LTcyNzUuanBlZw.jpeg",
+  "discogs_id": 266650,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Love's In Need Of Love Today",
+    "duration": "7:05"
+   },
+   {
+    "position": "A2",
+    "title": "Have A Talk With God",
+    "duration": "2:42"
+   },
+   {
+    "position": "A3",
+    "title": "Village Ghetto Land",
+    "duration": "3:25"
+   },
+   {
+    "position": "A4",
+    "title": "Contusion",
+    "duration": "3:45"
+   },
+   {
+    "position": "A5",
+    "title": "Sir Duke",
+    "duration": "3:52"
+   },
+   {
+    "position": "B1",
+    "title": "I Wish",
+    "duration": "4:12"
+   },
+   {
+    "position": "B2",
+    "title": "Knocks Me Off My Feet",
+    "duration": "3:35"
+   },
+   {
+    "position": "B3",
+    "title": "Pastime Paradise",
+    "duration": "3:20"
+   },
+   {
+    "position": "B4",
+    "title": "Summer Soft",
+    "duration": "4:16"
+   },
+   {
+    "position": "B5",
+    "title": "Ordinary Pain",
+    "duration": "6:22"
+   },
+   {
+    "position": "C1",
+    "title": "Isn't She Lovely",
+    "duration": "6:33"
+   },
+   {
+    "position": "C2",
+    "title": "Joy Inside My Tears",
+    "duration": "6:29"
+   }
+  ]
+ },
+ {
+  "id": "demo-6",
+  "demo": true,
+  "artist": "Radiohead",
+  "title": "OK Computer",
+  "year": 2016,
+  "genre": "Electronic",
+  "label": "XL Recordings",
+  "image_url": "https://i.discogs.com/YTJxCXA7Z04Ve01kFU5EEsOVN6Xik62J7zgNbCtOBlk/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2NjQz/ODQtMTY5NzQ3NDg3/Ny0zMTYxLmpwZWc.jpeg",
+  "discogs_id": 8664384,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Airbag",
+    "duration": "4:44"
+   },
+   {
+    "position": "A2",
+    "title": "Paranoid Android",
+    "duration": "6:23"
+   },
+   {
+    "position": "A3",
+    "title": "Subterranean Homesick Alien",
+    "duration": "4:27"
+   },
+   {
+    "position": "B1",
+    "title": "Exit Music (For A Film)",
+    "duration": "4:24"
+   },
+   {
+    "position": "B2",
+    "title": "Let Down",
+    "duration": "4:59"
+   },
+   {
+    "position": "B3",
+    "title": "Karma Police",
+    "duration": "4:21"
+   },
+   {
+    "position": "C1",
+    "title": "Fitter Happier",
+    "duration": "1:57"
+   },
+   {
+    "position": "C2",
+    "title": "Electioneering",
+    "duration": "3:50"
+   },
+   {
+    "position": "C3",
+    "title": "Climbing Up The Walls",
+    "duration": "4:45"
+   },
+   {
+    "position": "C4",
+    "title": "No Surprises",
+    "duration": "3:48"
+   },
+   {
+    "position": "D1",
+    "title": "Lucky",
+    "duration": "4:19"
+   },
+   {
+    "position": "D2",
+    "title": "The Tourist",
+    "duration": "5:24"
+   }
+  ]
+ },
+ {
+  "id": "demo-7",
+  "demo": true,
+  "artist": "The Bill Evans Trio",
+  "title": "Waltz For Debby",
+  "year": 2023,
+  "genre": "Jazz",
+  "label": "Craft Recordings",
+  "image_url": "https://i.discogs.com/_FrozRqn_5RRbnOms1hhm1JfzYkUXWX4ZVwrukmS-K4/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MzQ1/MzI3LTE2ODg3NTY5/OTQtNTk4MS5wbmc.jpeg",
+  "discogs_id": 27345327,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "My Foolish Heart",
+    "duration": "4:56"
+   },
+   {
+    "position": "A2",
+    "title": "Waltz For Debby",
+    "duration": "6:54"
+   },
+   {
+    "position": "A3",
+    "title": "Detour Ahead",
+    "duration": "7:35"
+   },
+   {
+    "position": "B1",
+    "title": "My Romance ",
+    "duration": "7:11"
+   },
+   {
+    "position": "B2",
+    "title": "Some Other Time",
+    "duration": "5:02"
+   },
+   {
+    "position": "B3",
+    "title": "Milestones",
+    "duration": "6:37"
+   }
+  ]
+ },
+ {
+  "id": "demo-8",
+  "demo": true,
+  "artist": "A Tribe Called Quest",
+  "title": "The Low End Theory",
+  "year": 1996,
+  "genre": "Hip-Hop",
+  "label": "Jive",
+  "image_url": "https://i.discogs.com/DpgfGsnv80b9T_afDjWYiadeeMft7zzTlTrcuyJ41mM/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MDQx/MS0xNDMzMDA1Mzc0/LTMzODkuanBlZw.jpeg",
+  "discogs_id": 390411,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Excursions",
+    "duration": "3:53"
+   },
+   {
+    "position": "A2",
+    "title": "Buggin' Out",
+    "duration": "3:38"
+   },
+   {
+    "position": "A3",
+    "title": "Rap Promoter",
+    "duration": "2:13"
+   },
+   {
+    "position": "A4",
+    "title": "Butter",
+    "duration": "2:13"
+   },
+   {
+    "position": "B1",
+    "title": "Verses From The Abstract",
+    "duration": "3:59"
+   },
+   {
+    "position": "B2",
+    "title": "Show Business",
+    "duration": "3:53"
+   },
+   {
+    "position": "B3",
+    "title": "Vibes And Stuff",
+    "duration": "4:18"
+   },
+   {
+    "position": "C1",
+    "title": "The Infamous Date Rape",
+    "duration": "2:54"
+   },
+   {
+    "position": "C2",
+    "title": "Check The Rhime",
+    "duration": "3:36"
+   },
+   {
+    "position": "C3",
+    "title": "Everything Is Fair",
+    "duration": "2:59"
+   },
+   {
+    "position": "D1",
+    "title": "Jazz (We've Got)",
+    "duration": "4:09"
+   },
+   {
+    "position": "D2",
+    "title": "Skypager",
+    "duration": "2:13"
+   }
+  ]
+ },
+ {
+  "id": "demo-9",
+  "demo": true,
+  "artist": "Joni Mitchell",
+  "title": "Blue",
+  "year": 1971,
+  "genre": "Rock",
+  "label": "Reprise Records",
+  "image_url": "https://i.discogs.com/My4PyjnrLCtBdBCmn-AnQRU_bswrrNT-f4M87oqMZlI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMDI4/MzgxLTE0OTAzODMz/MjEtNTc4OS5qcGVn.jpeg",
+  "discogs_id": 10028381,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "All I Want",
+    "duration": "3:32"
+   },
+   {
+    "position": "A2",
+    "title": "My Old Man",
+    "duration": "3:33"
+   },
+   {
+    "position": "A3",
+    "title": "Little Green",
+    "duration": "3:25"
+   },
+   {
+    "position": "A4",
+    "title": "Carey",
+    "duration": "3:00"
+   },
+   {
+    "position": "A5",
+    "title": "Blue",
+    "duration": "3:00"
+   },
+   {
+    "position": "B1",
+    "title": "California",
+    "duration": "3:48"
+   },
+   {
+    "position": "B2",
+    "title": "This Flight Tonight",
+    "duration": "2:50"
+   },
+   {
+    "position": "B3",
+    "title": "River",
+    "duration": "4:00"
+   },
+   {
+    "position": "B4",
+    "title": "A Case Of You",
+    "duration": "4:20"
+   },
+   {
+    "position": "B5",
+    "title": "The Last Time I Saw Richard",
+    "duration": "4:13"
+   }
+  ]
+ },
+ {
+  "id": "demo-10",
+  "demo": true,
+  "artist": "Bob Marley & The Wailers",
+  "title": "Exodus",
+  "year": 1977,
+  "genre": "Reggae",
+  "label": "Island Records",
+  "image_url": "https://i.discogs.com/xsY4UV8zfLe5kCeZMnahmNhJO4WQX2ix8UNJ1q80nAg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyNTY4/OS0xNTY2OTQ5NzI4/LTM1MTguanBlZw.jpeg",
+  "discogs_id": 525689,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "",
+    "title": "Part 1",
+    "duration": ""
+   },
+   {
+    "position": "A1",
+    "title": "Natural Mystic",
+    "duration": ""
+   },
+   {
+    "position": "A2",
+    "title": "So Much Things To Say",
+    "duration": ""
+   },
+   {
+    "position": "A3",
+    "title": "Guiltiness",
+    "duration": ""
+   },
+   {
+    "position": "A4",
+    "title": "The Heathen",
+    "duration": ""
+   },
+   {
+    "position": "A5",
+    "title": "Exodus",
+    "duration": ""
+   },
+   {
+    "position": "",
+    "title": "Part 2",
+    "duration": ""
+   },
+   {
+    "position": "B1",
+    "title": "Jamming",
+    "duration": ""
+   },
+   {
+    "position": "B2",
+    "title": "Waiting In Vain",
+    "duration": ""
+   },
+   {
+    "position": "B3",
+    "title": "Turn Your Lights Down Low",
+    "duration": ""
+   },
+   {
+    "position": "B4",
+    "title": "Three Little Birds",
+    "duration": ""
+   },
+   {
+    "position": "B5",
+    "title": "One Love / People Get Ready",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "id": "demo-11",
+  "demo": true,
+  "artist": "John Coltrane",
+  "title": "A Love Supreme",
+  "year": 2010,
+  "genre": "Jazz",
+  "label": "Impulse!",
+  "image_url": "https://i.discogs.com/I_NiwY25Aur461sQJg4KR-gj4sP4ENSg69YB92EQ1O8/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NjQ1/MzgtMTUxNDU5Njgw/Ni05OTE4LmpwZWc.jpeg",
+  "discogs_id": 2564538,
+  "market_value": null,
+  "condition": null,
+  "tracklist": [
+   {
+    "position": "A1",
+    "title": "Part 1> Acknowledgement",
+    "duration": "7:39"
+   },
+   {
+    "position": "A2",
+    "title": "Part 2> Resolution",
+    "duration": "7:15"
+   },
+   {
+    "position": "B",
+    "title": "Part 3> Persuance / Part 4> Psalm",
+    "duration": "17:40"
+   }
+  ]
+ }
+]

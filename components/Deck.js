@@ -46,7 +46,7 @@ export default function Deck({ albums, index, setIndex, onSelect, onMenu, onShuf
 
         <div className="deck-plate">
           <strong>{current?.title || (albums.length ? 'Untitled' : 'No Albums')}</strong>
-          <span>{current ? [current.artist, current.year].filter(Boolean).join(' · ') : 'Add a record from the Import tab'}</span>
+          <span>{current ? [current.artist, current.year].filter(Boolean).join(' · ') : 'Add a record from the Add tab'}</span>
         </div>
 
         <div className="deck-crate">
