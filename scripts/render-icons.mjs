@@ -1,5 +1,6 @@
 // Renders resources/icon.svg into the PNG sources @capacitor/assets expects,
-// then: npx capacitor-assets generate --ios
+// then: npx @capacitor/assets@3.0.5 generate --ios (fetched on demand, so it is
+// not installed with the app)
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 
