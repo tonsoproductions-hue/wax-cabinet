@@ -18,8 +18,10 @@ const seconds = () => `${Math.round((Date.now() - started) / 1000)}s`
 let failures = 0
 
 // GitHub calls a commit it has never seen "pending", so check it was pushed first.
+// Any other error is left to the loop below, which allows for a dropped request.
 await run('gh', ['api', `repos/{owner}/{repo}/commits/${sha}`, '--silent'], { timeout: 15_000 }).catch(err => {
-  console.error(`${sha.slice(0, 7)} is not on GitHub, or GitHub can't be reached. Push it first.\n${err.stderr?.trim() || err.message}`)
+  if (!err.stderr?.includes('HTTP 422')) return
+  console.error(`${sha.slice(0, 7)} is not on GitHub. Push it first.`)
   process.exit(1)
 })
 
