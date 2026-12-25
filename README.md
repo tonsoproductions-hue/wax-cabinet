@@ -22,6 +22,7 @@ npm run dev                  # http://localhost:3000  (add ?demo for a sample cr
 |---|---|
 | `npm run dev` | website + API locally |
 | `npm run lint` | ESLint |
+| `npm run shots` | builds, then screenshots and checks every look into `.shots/run` (start with `sheet.png`) |
 | `npm run build` | production web build (what Vercel runs) |
 | `npm run build:ios` | static bundle for the app, synced into `ios/` |
 | `npm run ios:open` | open the Xcode project |

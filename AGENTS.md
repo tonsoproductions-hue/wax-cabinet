@@ -7,3 +7,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Screenshots
+
+To check the looks after a visual change, run `npm run shots` rather than writing a new
+screenshot script. It covers every look in one go and exits 1 if one fails to load.
+It rebuilds `.next`, so stop any `next start` running from this folder first.
