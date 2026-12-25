@@ -20,3 +20,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Worktrees
 
 Create worktrees with `scripts/worktree.sh add <branch>`, not `git worktree add` plus `npm install`. It shares `node_modules` between worktrees instead of installing another 590 MB. Remove a worktree with `git worktree remove` once its PR is merged.
+
+## Screenshots
+
+To check the looks after a visual change, run `npm run shots` rather than writing a new
+screenshot script. It covers every look in one go and exits 1 if one fails to load.
+It rebuilds `.next`, so stop any `next start` running from this folder first.
