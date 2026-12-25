@@ -7,6 +7,11 @@
 - Combine screenshots into one contact sheet and look at that, rather than opening each image.
 - Reuse one local server, and stop it when you finish.
 
+## Deploys
+
+After pushing, run `npm run wait-deploy` rather than `sleep` or a hand-written polling loop.
+For pull request checks use `gh pr checks --watch --interval 5`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
