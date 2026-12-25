@@ -1,3 +1,12 @@
+# Working economically
+
+- Keep one task per thread. Once its pull request is open, start unrelated work in a new thread with a short summary: every call resends the whole conversation.
+- Commit each working step. If a usage limit stops the run, the next agent can carry on from the last commit.
+- Before handing off a long task, check how much of that provider's usage window is left.
+- While iterating, check only what changed. Run lint and both builds once when the change is finished; CI runs them again.
+- Combine screenshots into one contact sheet and look at that, rather than opening each image.
+- Reuse one local server, and stop it when you finish.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
