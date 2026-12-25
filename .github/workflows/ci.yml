@@ -18,12 +18,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        id: node
         with:
           node-version: 22
-          cache: npm
+      # Exact match only: any lockfile or Node change installs from scratch.
+      - uses: actions/cache@v4
+        id: modules
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json') }}
       # No install script is needed to lint or build. The slow one belongs to the
       # old sharp inside @capacitor/assets, which only renders app icons by hand.
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run lint
       - name: Build website and API
         run: npm run build
