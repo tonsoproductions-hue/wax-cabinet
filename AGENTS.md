@@ -1,3 +1,8 @@
+## Deploys
+
+After pushing, run `npm run wait-deploy` rather than `sleep` or a hand-written polling loop.
+For pull request checks use `gh pr checks --watch --interval 5`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

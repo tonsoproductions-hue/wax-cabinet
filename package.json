@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "build:ios": "scripts/build-ios.sh",
-    "ios:open": "cap open ios"
+    "ios:open": "cap open ios",
+    "wait-deploy": "node scripts/wait-deploy.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",

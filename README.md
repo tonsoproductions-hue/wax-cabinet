@@ -24,6 +24,7 @@ npm run dev                  # http://localhost:3000  (add ?demo for a sample cr
 | `npm run lint` | ESLint |
 | `npm run build` | production web build (what Vercel runs) |
 | `npm run build:ios` | static bundle for the app, synced into `ios/` |
+| `npm run wait-deploy` | after a push, waits until Vercel has deployed the commit |
 | `npm run ios:open` | open the Xcode project |
 
 ## Layout
