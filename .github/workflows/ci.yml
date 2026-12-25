@@ -9,8 +9,16 @@ on:
   pull_request:
 
 jobs:
-  web:
+  # Each check gets its own runner so they run side by side. Sharing one runner
+  # is slower: a single Next build already uses all of its cores.
+  check:
+    name: ${{ matrix.check }}
     runs-on: ubuntu-latest
+    strategy:
+      # One failure must not hide another.
+      fail-fast: false
+      matrix:
+        check: [lint, website, ios]
     env:
       # Placeholders: the build only needs well-formed values, not real keys.
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
@@ -18,20 +26,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        id: node
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
+      # Exact match only: any lockfile or Node change installs from scratch.
+      - uses: actions/cache@v4
+        id: modules
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json') }}
+      # No install script is needed to lint or build. The slow one belongs to the
+      # old sharp inside @capacitor/assets, which only renders app icons by hand.
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - if: matrix.check == 'lint'
+        run: npm run lint
       - name: Build website and API
+        if: matrix.check == 'website'
         run: npm run build
       - name: Build iOS static bundle
+        if: matrix.check == 'ios'
         run: npx next build
         env:
           BUILD_TARGET: ios
           NEXT_PUBLIC_API_BASE: https://vinylcabinet.vercel.app
           NEXT_PUBLIC_SITE_URL: https://vinylcabinet.vercel.app
       - name: Check the iOS bundle has no server code
+        if: matrix.check == 'ios'
         run: |
           test -f out/index.html
           ! grep -rl "SUPABASE_SERVICE_ROLE_KEY\|ANTHROPIC_API_KEY" out
