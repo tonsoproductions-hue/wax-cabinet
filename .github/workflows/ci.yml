@@ -18,10 +18,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        id: node
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # The installed packages, reused until the lockfile, Node or the runner
+      # changes. Only an exact match counts, so a new lockfile always installs clean.
+      - uses: actions/cache@v4
+        id: modules
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-${{ runner.arch }}-node${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
       - run: npm run lint
       - name: Build website and API
         run: npm run build
