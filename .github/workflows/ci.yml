@@ -21,7 +21,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # No install script is needed to lint or build. The slow one belongs to the
+      # old sharp inside @capacitor/assets, which only renders app icons by hand.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run lint
       - name: Build website and API
         run: npm run build
