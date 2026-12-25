@@ -3,7 +3,7 @@
 //   npm run wait-deploy              the current commit
 //   npm run wait-deploy -- <sha>     another commit (push it first)
 //   WAIT_SECONDS=900 npm run wait-deploy
-// Needs the GitHub CLI, signed in. Checks every 2 seconds, one request each time.
+// Needs the GitHub CLI, signed in. Checks every 2 seconds.
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 
@@ -16,17 +16,15 @@ const sha = (await run('git', ['rev-parse', '--verify', `${process.argv[2] ?? 'H
 const started = Date.now()
 const seconds = () => `${Math.round((Date.now() - started) / 1000)}s`
 let failures = 0
-
-// GitHub calls a commit it has never seen "pending", so check it was pushed first.
-// Any other error is left to the loop below, which allows for a dropped request.
-await run('gh', ['api', `repos/{owner}/{repo}/commits/${sha}`, '--silent'], { timeout: 15_000 }).catch(err => {
-  if (!err.stderr?.includes('HTTP 422')) return
-  console.error(`${sha.slice(0, 7)} is not on GitHub. Push it first.`)
-  process.exit(1)
-})
+let pushed = false
 
 while (Date.now() - started < limit) {
   try {
+    // GitHub calls a commit it has never seen "pending", so make sure it has this one.
+    if (!pushed) {
+      await run('gh', ['api', `repos/{owner}/{repo}/commits/${sha}`, '--silent'], { timeout: 15_000 })
+      pushed = true
+    }
     const { stdout } = await run('gh', ['api', `repos/{owner}/{repo}/commits/${sha}/status`], { timeout: 15_000 })
     failures = 0
     const vercel = JSON.parse(stdout).statuses.find(s => s.context.startsWith('Vercel'))
@@ -35,6 +33,10 @@ while (Date.now() - started < limit) {
       process.exit(vercel.state === 'success' ? 0 : 1)
     }
   } catch (err) {
+    if (err.stderr?.includes('HTTP 422')) {
+      console.error(`${sha.slice(0, 7)} is not on GitHub. Push it first.`)
+      process.exit(1)
+    }
     // One dropped request is fine; five in a row is not.
     if (++failures === 5) {
       console.error(err.stderr?.trim() || err.message)
